@@ -1,0 +1,1018 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema xmlns:CGEO="cgeo" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:wfs="http://www.opengis.net/wfs/2.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="cgeo">
+  <xsd:import namespace="http://www.opengis.net/gml/3.2" schemaLocation="https://geoservicos.ibge.gov.br/geoserverCGEO/schemas/gml/3.2.1/gml.xsd"/>
+  <xsd:complexType name="entorno_face_cd22_sc_2001Type">
+    <xsd:complexContent>
+      <xsd:extension base="gml:AbstractFeatureType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="1" minOccurs="0" name="id" nillable="true" type="xsd:int"/>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_setor" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código do setor
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_face" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código de face de quadra
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_quadra" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código de quadra
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="dsc_locali" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Nome da localidade
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_tipo_lo" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Tipo de endereço de logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_titulo_" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Título presente no logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_nome_lo" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Nome do logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_cep" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código de Endereçamento Postal
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="id_face" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código da face de quadra contendo código de setor + quadra + face
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="v2001" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Indica a Capacidade de Circulação da Via
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="tot_dpp" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>População habitando em Domicílios Particulares Permanentes
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="total_pess" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>População total
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="tot_endere" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Número de Domicílios
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_uf" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código da Unidade da Federação (estado)
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_mun" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código do Município
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="geom" nillable="true" type="gml:MultiCurvePropertyType"/>
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="entorno_face_cd22_sc_2001" substitutionGroup="gml:AbstractFeature" type="CGEO:entorno_face_cd22_sc_2001Type"/>
+  <xsd:complexType name="entorno_face_cd22_sc_2002Type">
+    <xsd:complexContent>
+      <xsd:extension base="gml:AbstractFeatureType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="1" minOccurs="0" name="id" nillable="true" type="xsd:int"/>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_setor" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código do setor
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_face" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código de face de quadra
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_quadra" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código de quadra
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="dsc_locali" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Nome da localidade
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_tipo_lo" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Tipo de endereço de logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_titulo_" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Título presente no logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_nome_lo" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Nome do logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_cep" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código de Endereçamento Postal
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="id_face" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código da face de quadra contendo código de setor + quadra + face
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="v2002" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Indica a existência de Pavimentação no Logradouro (asfalto, cimento, paralelepípedo, etc)
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="tot_dpp" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>População habitando em Domicílios Particulares Permanentes
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="total_pess" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>População total
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="tot_endere" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Número de Domicílios
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_uf" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código da Unidade da Federação (estado)
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_mun" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código do Município
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="geom" nillable="true" type="gml:MultiCurvePropertyType"/>
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="entorno_face_cd22_sc_2002" substitutionGroup="gml:AbstractFeature" type="CGEO:entorno_face_cd22_sc_2002Type"/>
+  <xsd:complexType name="entorno_face_cd22_sc_2003Type">
+    <xsd:complexContent>
+      <xsd:extension base="gml:AbstractFeatureType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="1" minOccurs="0" name="id" nillable="true" type="xsd:int"/>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_setor" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código do setor
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_face" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código de face de quadra
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_quadra" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código de quadra
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="dsc_locali" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Nome da localidade
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_tipo_lo" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Tipo de endereço de logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_titulo_" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Título presente no logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_nome_lo" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Nome do logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_cep" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código de Endereçamento Postal
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="id_face" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código da face de quadra contendo código de setor + quadra + face
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="v2003" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Indica a existência de Bueiro/Boca de Lobo na quadra/face
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="tot_dpp" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>População habitando em Domicílios Particulares Permanentes
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="total_pess" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>População total
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="tot_endere" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Número de Domicílios
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_uf" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código da Unidade da Federação (estado)
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_mun" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código do Município
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="geom" nillable="true" type="gml:MultiCurvePropertyType">
+            <xsd:annotation>
+              <xsd:documentation> Código do Município
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="entorno_face_cd22_sc_2003" substitutionGroup="gml:AbstractFeature" type="CGEO:entorno_face_cd22_sc_2003Type"/>
+  <xsd:complexType name="entorno_face_cd22_sc_2004Type">
+    <xsd:complexContent>
+      <xsd:extension base="gml:AbstractFeatureType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="1" minOccurs="0" name="id" nillable="true" type="xsd:int"/>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_setor" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código do setor
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_face" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código de face de quadra
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_quadra" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código de quadra
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="dsc_locali" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Nome da localidade
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_tipo_lo" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Tipo de endereço de logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_titulo_" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Título presente no logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_nome_lo" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Nome do logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_cep" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código de Endereçamento Postal
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="id_face" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código da face de quadra contendo código de setor + quadra + face
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="v2004" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Indica a existência de Iluminação Pública no Logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="tot_dpp" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>População habitando em Domicílios Particulares Permanentes
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="total_pess" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>População total
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="tot_endere" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Número de Domicílios
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_uf" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código da Unidade da Federação (estado)
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_mun" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código do Município
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="geom" nillable="true" type="gml:MultiCurvePropertyType"/>
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="entorno_face_cd22_sc_2004" substitutionGroup="gml:AbstractFeature" type="CGEO:entorno_face_cd22_sc_2004Type"/>
+  <xsd:complexType name="entorno_face_cd22_sc_2005Type">
+    <xsd:complexContent>
+      <xsd:extension base="gml:AbstractFeatureType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="1" minOccurs="0" name="id" nillable="true" type="xsd:int"/>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_setor" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código do setor
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_face" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código de face de quadra
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_quadra" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código de quadra
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="dsc_locali" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Nome da localidade
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_tipo_lo" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Tipo de endereço de logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_titulo_" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Título presente no logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_nome_lo" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Nome do logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_cep" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código de Endereçamento Postal
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="id_face" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código da face de quadra contendo código de setor + quadra + face
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="v2005" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Indica a existência de Ponto de ônibus / van
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="tot_dpp" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>População habitando em Domicílios Particulares Permanentes
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="total_pess" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>População total
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="tot_endere" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Número de Domicílios
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_uf" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código da Unidade da Federação (estado)
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_mun" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código do Município
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="geom" nillable="true" type="gml:MultiCurvePropertyType"/>
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="entorno_face_cd22_sc_2005" substitutionGroup="gml:AbstractFeature" type="CGEO:entorno_face_cd22_sc_2005Type"/>
+  <xsd:complexType name="entorno_face_cd22_sc_2006Type">
+    <xsd:complexContent>
+      <xsd:extension base="gml:AbstractFeatureType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="1" minOccurs="0" name="id" nillable="true" type="xsd:int"/>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_setor" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código do setor
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_face" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código de face de quadra
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_quadra" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código de quadra
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="dsc_locali" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Nome da localidade
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_tipo_lo" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Tipo de endereço de logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_titulo_" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Título presente no logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_nome_lo" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Nome do logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_cep" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código de Endereçamento Postal
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="id_face" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código da face de quadra contendo código de setor + quadra + face
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="v2006" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Indica a existência de Via sinalizada para bicicletas
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="tot_dpp" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>População habitando em Domicílios Particulares Permanentes
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="total_pess" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>População total
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="tot_endere" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Número de Domicílios
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_uf" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código da Unidade da Federação (estado)
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_mun" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código do Município
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="geom" nillable="true" type="gml:MultiCurvePropertyType"/>
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="entorno_face_cd22_sc_2006" substitutionGroup="gml:AbstractFeature" type="CGEO:entorno_face_cd22_sc_2006Type"/>
+  <xsd:complexType name="entorno_face_cd22_sc_3001Type">
+    <xsd:complexContent>
+      <xsd:extension base="gml:AbstractFeatureType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="1" minOccurs="0" name="id" nillable="true" type="xsd:int"/>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_setor" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código do setor
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_face" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código de face de quadra
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_quadra" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código de quadra
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="dsc_locali" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Nome da localidade
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_tipo_lo" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Tipo de endereço de logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_titulo_" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Título presente no logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_nome_lo" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Nome do logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_cep" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código de Endereçamento Postal
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="id_face" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código da face de quadra contendo código de setor + quadra + face
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="v3001" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Indica a existência de Calçada ou Passeio na quadra/face
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="tot_dpp" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>População habitando em Domicílios Particulares Permanentes
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="total_pess" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>População total
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="tot_endere" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Número de Domicílios
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_uf" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código da Unidade da Federação (estado)
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_mun" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código do Município
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="geom" nillable="true" type="gml:MultiCurvePropertyType"/>
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="entorno_face_cd22_sc_3001" substitutionGroup="gml:AbstractFeature" type="CGEO:entorno_face_cd22_sc_3001Type"/>
+  <xsd:complexType name="entorno_face_cd22_sc_3002Type">
+    <xsd:complexContent>
+      <xsd:extension base="gml:AbstractFeatureType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="1" minOccurs="0" name="id" nillable="true" type="xsd:int"/>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_setor" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código do setor
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_face" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código de face de quadra
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_quadra" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código de quadra
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="dsc_locali" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Nome da localidade
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_tipo_lo" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Tipo de endereço de logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_titulo_" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Título presente no logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_nome_lo" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Nome do logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_cep" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código de Endereçamento Postal
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="id_face" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código da face de quadra contendo código de setor + quadra + face
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="v3002" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Indica a existência de Obstáculo na calçada
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="tot_dpp" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>População habitando em Domicílios Particulares Permanentes
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="total_pess" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>População total
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="tot_endere" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Número de Domicílios
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_uf" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código da Unidade da Federação (estado)
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_mun" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código do Município
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="geom" nillable="true" type="gml:MultiCurvePropertyType"/>
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="entorno_face_cd22_sc_3002" substitutionGroup="gml:AbstractFeature" type="CGEO:entorno_face_cd22_sc_3002Type"/>
+  <xsd:complexType name="entorno_face_cd22_sc_3003Type">
+    <xsd:complexContent>
+      <xsd:extension base="gml:AbstractFeatureType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="1" minOccurs="0" name="id" nillable="true" type="xsd:int"/>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_setor" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código do setor
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_face" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código de face de quadra
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_quadra" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código de quadra
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="dsc_locali" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Nome da localidade
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_tipo_lo" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Tipo de endereço de logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_titulo_" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Título presente no logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_nome_lo" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Nome do logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_cep" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código de Endereçamento Postal
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="id_face" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código da face de quadra contendo código de setor + quadra + face
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="v3003" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Indica a existência de Rampa para cadeirantes na quadra/face
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="tot_dpp" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>População habitando em Domicílios Particulares Permanentes
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="total_pess" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>População total
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="tot_endere" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Número de Domicílios
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_uf" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código da Unidade da Federação (estado)
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_mun" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código do Município
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="geom" nillable="true" type="gml:MultiCurvePropertyType"/>
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="entorno_face_cd22_sc_3003" substitutionGroup="gml:AbstractFeature" type="CGEO:entorno_face_cd22_sc_3003Type"/>
+  <xsd:complexType name="entorno_face_cd22_sc_4001Type">
+    <xsd:complexContent>
+      <xsd:extension base="gml:AbstractFeatureType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="1" minOccurs="0" name="id" nillable="true" type="xsd:int"/>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_setor" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código do setor
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_face" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código de face de quadra
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_quadra" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código de quadra
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="dsc_locali" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Nome da localidade
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_tipo_lo" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Tipo de endereço de logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_titulo_" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Título presente no logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="nm_nome_lo" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Nome do logradouro
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cd_cep" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código de Endereçamento Postal
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="id_face" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código da face de quadra contendo código de setor + quadra + face
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="v4001" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Indica a Arborização na quadra/face
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="tot_dpp" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>População habitando em Domicílios Particulares Permanentes
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="total_pess" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>População total
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="tot_endere" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Número de Domicílios
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_uf" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation>Código da Unidade da Federação (estado)
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="cod_mun" nillable="true" type="xsd:string">
+            <xsd:annotation>
+              <xsd:documentation> Código do Município
+</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element maxOccurs="1" minOccurs="0" name="geom" nillable="true" type="gml:MultiCurvePropertyType"/>
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:element name="entorno_face_cd22_sc_4001" substitutionGroup="gml:AbstractFeature" type="CGEO:entorno_face_cd22_sc_4001Type"/>
+</xsd:schema>

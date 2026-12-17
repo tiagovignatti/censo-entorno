@@ -1,0 +1,929 @@
+{
+ "_about": "Real WFS responses for Penha/SC (4212502), streets GOIAS and ARARANGUA, captured 2026-12-16 from geoservicos.ibge.gov.br CGEO:entorno_face_cd22_sc_<var>. Layer 3001 keeps geometry and all attributes; the others keep only id_face and the variable.",
+ "layers": {
+  "2001": {
+   "type": "FeatureCollection",
+   "features": [
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000010002004",
+      "v2001": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000010003002",
+      "v2001": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000044004002",
+      "v2001": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000011007004",
+      "v2001": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000036001013",
+      "v2001": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000041004001",
+      "v2001": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000041003003",
+      "v2001": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000011009004",
+      "v2001": "1"
+     }
+    }
+   ],
+   "totalFeatures": 8
+  },
+  "2002": {
+   "type": "FeatureCollection",
+   "features": [
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000010002004",
+      "v2002": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000010003002",
+      "v2002": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000044004002",
+      "v2002": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000011007004",
+      "v2002": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000036001013",
+      "v2002": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000041004001",
+      "v2002": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000041003003",
+      "v2002": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000011009004",
+      "v2002": "1"
+     }
+    }
+   ],
+   "totalFeatures": 8
+  },
+  "2003": {
+   "type": "FeatureCollection",
+   "features": [
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000010002004",
+      "v2003": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000010003002",
+      "v2003": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000044004002",
+      "v2003": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000011007004",
+      "v2003": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000036001013",
+      "v2003": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000041004001",
+      "v2003": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000041003003",
+      "v2003": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000011009004",
+      "v2003": "1"
+     }
+    }
+   ],
+   "totalFeatures": 8
+  },
+  "2004": {
+   "type": "FeatureCollection",
+   "features": [
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000010002004",
+      "v2004": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000010003002",
+      "v2004": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000044004002",
+      "v2004": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000011007004",
+      "v2004": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000036001013",
+      "v2004": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000041004001",
+      "v2004": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000041003003",
+      "v2004": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000011009004",
+      "v2004": "1"
+     }
+    }
+   ],
+   "totalFeatures": 8
+  },
+  "2005": {
+   "type": "FeatureCollection",
+   "features": [
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000010002004",
+      "v2005": "2"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000010003002",
+      "v2005": "2"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000044004002",
+      "v2005": "2"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000011007004",
+      "v2005": "2"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000036001013",
+      "v2005": "2"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000041004001",
+      "v2005": "2"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000041003003",
+      "v2005": "2"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000011009004",
+      "v2005": "2"
+     }
+    }
+   ],
+   "totalFeatures": 8
+  },
+  "2006": {
+   "type": "FeatureCollection",
+   "features": [
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000010002004",
+      "v2006": "2"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000010003002",
+      "v2006": "2"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000044004002",
+      "v2006": "2"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000011007004",
+      "v2006": "2"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000036001013",
+      "v2006": "2"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000041004001",
+      "v2006": "2"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000041003003",
+      "v2006": "2"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000011009004",
+      "v2006": "2"
+     }
+    }
+   ],
+   "totalFeatures": 8
+  },
+  "3001": {
+   "type": "FeatureCollection",
+   "features": [
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "MultiLineString",
+      "coordinates": [
+       [
+        [
+         -48.618188,
+         -26.79126
+        ],
+        [
+         -48.618337,
+         -26.793157
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": 80572,
+      "cod_setor": "421250205000010",
+      "cd_face": "004",
+      "cd_quadra": "002",
+      "dsc_locali": "PRAIA DE ARMACAO",
+      "nm_tipo_lo": "RUA",
+      "nm_titulo_": null,
+      "nm_nome_lo": "GOIAS",
+      "cd_cep": "88385000",
+      "id_face": "421250205000010002004",
+      "v3001": "1",
+      "tot_dpp": "7",
+      "total_pess": "26",
+      "tot_endere": "15",
+      "cod_uf": "42",
+      "cod_mun": "4212502"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "MultiLineString",
+      "coordinates": [
+       [
+        [
+         -48.618252,
+         -26.791239
+        ],
+        [
+         -48.618438,
+         -26.793146
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": 80574,
+      "cod_setor": "421250205000010",
+      "cd_face": "002",
+      "cd_quadra": "003",
+      "dsc_locali": "PRAIA DE ARMACAO",
+      "nm_tipo_lo": "RUA",
+      "nm_titulo_": null,
+      "nm_nome_lo": "GOIAS",
+      "cd_cep": "88385000",
+      "id_face": "421250205000010003002",
+      "v3001": "2",
+      "tot_dpp": "5",
+      "total_pess": "12",
+      "tot_endere": "14",
+      "cod_uf": "42",
+      "cod_mun": "4212502"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "MultiLineString",
+      "coordinates": [
+       [
+        [
+         -48.61845,
+         -26.793267
+        ],
+        [
+         -48.618797,
+         -26.797869
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": 80581,
+      "cod_setor": "421250205000044",
+      "cd_face": "002",
+      "cd_quadra": "004",
+      "dsc_locali": "PENHA",
+      "nm_tipo_lo": "RUA",
+      "nm_titulo_": null,
+      "nm_nome_lo": "GOIAS",
+      "cd_cep": "88385000",
+      "id_face": "421250205000044004002",
+      "v3001": "1",
+      "tot_dpp": "6",
+      "total_pess": "18",
+      "tot_endere": "29",
+      "cod_uf": "42",
+      "cod_mun": "4212502"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "MultiLineString",
+      "coordinates": [
+       [
+        [
+         -48.612616,
+         -26.795938
+        ],
+        [
+         -48.614081,
+         -26.795634
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": 80978,
+      "cod_setor": "421250205000011",
+      "cd_face": "004",
+      "cd_quadra": "007",
+      "dsc_locali": "PRAIA DE ARMACAO",
+      "nm_tipo_lo": "RUA",
+      "nm_titulo_": null,
+      "nm_nome_lo": "ARARANGUA",
+      "cd_cep": "88385000",
+      "id_face": "421250205000011007004",
+      "v3001": "1",
+      "tot_dpp": "2",
+      "total_pess": "8",
+      "tot_endere": "8",
+      "cod_uf": "42",
+      "cod_mun": "4212502"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "MultiLineString",
+      "coordinates": [
+       [
+        [
+         -48.618355,
+         -26.79327
+        ],
+        [
+         -48.618708,
+         -26.79788
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": 165401,
+      "cod_setor": "421250205000036",
+      "cd_face": "013",
+      "cd_quadra": "001",
+      "dsc_locali": "PENHA",
+      "nm_tipo_lo": "RUA",
+      "nm_titulo_": null,
+      "nm_nome_lo": "GOIAS",
+      "cd_cep": "88385000",
+      "id_face": "421250205000036001013",
+      "v3001": "1",
+      "tot_dpp": "8",
+      "total_pess": "16",
+      "tot_endere": "31",
+      "cod_uf": "42",
+      "cod_mun": "4212502"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "MultiLineString",
+      "coordinates": [
+       [
+        [
+         -48.611122,
+         -26.796258
+        ],
+        [
+         -48.612507,
+         -26.795967
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": 170015,
+      "cod_setor": "421250205000041",
+      "cd_face": "001",
+      "cd_quadra": "004",
+      "dsc_locali": "PRAIA DE ARMACAO",
+      "nm_tipo_lo": "RUA",
+      "nm_titulo_": null,
+      "nm_nome_lo": "ARARANGUA",
+      "cd_cep": "88385000",
+      "id_face": "421250205000041004001",
+      "v3001": "2",
+      "tot_dpp": "3",
+      "total_pess": "9",
+      "tot_endere": "6",
+      "cod_uf": "42",
+      "cod_mun": "4212502"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "MultiLineString",
+      "coordinates": [
+       [
+        [
+         -48.611105,
+         -26.796175
+        ],
+        [
+         -48.612483,
+         -26.795887
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": 170016,
+      "cod_setor": "421250205000041",
+      "cd_face": "003",
+      "cd_quadra": "003",
+      "dsc_locali": "PRAIA DE ARMACAO",
+      "nm_tipo_lo": "RUA",
+      "nm_titulo_": null,
+      "nm_nome_lo": "ARARANGUA",
+      "cd_cep": "88385000",
+      "id_face": "421250205000041003003",
+      "v3001": "2",
+      "tot_dpp": "3",
+      "total_pess": "6",
+      "tot_endere": "5",
+      "cod_uf": "42",
+      "cod_mun": "4212502"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "MultiLineString",
+      "coordinates": [
+       [
+        [
+         -48.612596,
+         -26.795866
+        ],
+        [
+         -48.61397,
+         -26.79558
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "id": 170543,
+      "cod_setor": "421250205000011",
+      "cd_face": "004",
+      "cd_quadra": "009",
+      "dsc_locali": "PRAIA DE ARMACAO",
+      "nm_tipo_lo": "RUA",
+      "nm_titulo_": null,
+      "nm_nome_lo": "ARARANGUA",
+      "cd_cep": "88385000",
+      "id_face": "421250205000011009004",
+      "v3001": "1",
+      "tot_dpp": "7",
+      "total_pess": "20",
+      "tot_endere": "9",
+      "cod_uf": "42",
+      "cod_mun": "4212502"
+     }
+    }
+   ],
+   "totalFeatures": 8
+  },
+  "3002": {
+   "type": "FeatureCollection",
+   "features": [
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000010002004",
+      "v3002": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000010003002",
+      "v3002": "0"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000044004002",
+      "v3002": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000011007004",
+      "v3002": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000036001013",
+      "v3002": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000041004001",
+      "v3002": "0"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000041003003",
+      "v3002": "0"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000011009004",
+      "v3002": "1"
+     }
+    }
+   ],
+   "totalFeatures": 8
+  },
+  "3003": {
+   "type": "FeatureCollection",
+   "features": [
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000010002004",
+      "v3003": "2"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000010003002",
+      "v3003": "0"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000044004002",
+      "v3003": "2"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000011007004",
+      "v3003": "2"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000036001013",
+      "v3003": "2"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000041004001",
+      "v3003": "0"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000041003003",
+      "v3003": "0"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000011009004",
+      "v3003": "1"
+     }
+    }
+   ],
+   "totalFeatures": 8
+  },
+  "4001": {
+   "type": "FeatureCollection",
+   "features": [
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000010002004",
+      "v4001": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000010003002",
+      "v4001": "1"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000044004002",
+      "v4001": "3"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000011007004",
+      "v4001": "4"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000036001013",
+      "v4001": "3"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000041004001",
+      "v4001": "2"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000041003003",
+      "v4001": "4"
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "id_face": "421250205000011009004",
+      "v4001": "1"
+     }
+    }
+   ],
+   "totalFeatures": 8
+  }
+ }
+}

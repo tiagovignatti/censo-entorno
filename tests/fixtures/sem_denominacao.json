@@ -1,0 +1,401 @@
+{
+ "_about": "Real WFS features. '3001': (layer CGEO:entorno_face_cd22_sc_3001, Penha/SC 4212502, captured 2026-12-16) whose street names IBGE left generic: 'SEM DENOMINACAO 1' from two sectors far apart, plus spelling variants, and 'PROJETADA T', a real name. 'bora_3001': one face of Borá/SP (3507209, layer CGEO:entorno_face_cd22_sp_3001, captured 2026-12-16) where IBGE split the name as type 'SEM', name 'DENOMINACAO'.",
+ "3001": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "id": "entorno_face_cd22_sc_3001.fid--4e4a6c59_1a2819e52db_1477",
+    "geometry": {
+     "type": "MultiLineString",
+     "coordinates": [
+      [
+       [
+        -48.6451885,
+        -26.76696878
+       ],
+       [
+        -48.64584653,
+        -26.76641251
+       ]
+      ]
+     ]
+    },
+    "geometry_name": "geom",
+    "properties": {
+     "id": 157191,
+     "cod_setor": "421250205000001",
+     "cd_face": "030",
+     "cd_quadra": "003",
+     "dsc_locali": "CENTRO",
+     "nm_tipo_lo": "RUA",
+     "nm_titulo_": null,
+     "nm_nome_lo": "SEM DENOMINACAO 1",
+     "cd_cep": "88385000",
+     "id_face": "421250205000001003030",
+     "v3001": "2",
+     "tot_dpp": "0",
+     "total_pess": "0",
+     "tot_endere": "0",
+     "cod_uf": "42",
+     "cod_mun": "4212502"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "entorno_face_cd22_sc_3001.fid--4e4a6c59_1a2819e52db_2b4f",
+    "geometry": {
+     "type": "MultiLineString",
+     "coordinates": [
+      [
+       [
+        -48.66381854,
+        -26.78101025
+       ],
+       [
+        -48.6630172,
+        -26.78134218
+       ]
+      ]
+     ]
+    },
+    "geometry_name": "geom",
+    "properties": {
+     "id": 152299,
+     "cod_setor": "421250205000097",
+     "cd_face": "004",
+     "cd_quadra": "009",
+     "dsc_locali": "NOSSA SENHORA DE FATIMA",
+     "nm_tipo_lo": "RUA",
+     "nm_titulo_": null,
+     "nm_nome_lo": "SEM DENOMINACAO 1",
+     "cd_cep": "88385000",
+     "id_face": "421250205000097009004",
+     "v3001": "2",
+     "tot_dpp": "10",
+     "total_pess": "31",
+     "tot_endere": "11",
+     "cod_uf": "42",
+     "cod_mun": "4212502"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "entorno_face_cd22_sc_3001.fid--4e4a6c59_1a2819e52db_2b1b",
+    "geometry": {
+     "type": "MultiLineString",
+     "coordinates": [
+      [
+       [
+        -48.66661876,
+        -26.78547043
+       ],
+       [
+        -48.66684937,
+        -26.78538282
+       ],
+       [
+        -48.66692674,
+        -26.78542099
+       ],
+       [
+        -48.6671222,
+        -26.78540282
+       ],
+       [
+        -48.667507,
+        -26.78535919
+       ]
+      ]
+     ]
+    },
+    "geometry_name": "geom",
+    "properties": {
+     "id": 440139,
+     "cod_setor": "421250205000097",
+     "cd_face": "045",
+     "cd_quadra": "001",
+     "dsc_locali": "NOSSA SRA DE FATIMA",
+     "nm_tipo_lo": "RUA",
+     "nm_titulo_": null,
+     "nm_nome_lo": "SEM DENIMINACAO 8",
+     "cd_cep": "88385000",
+     "id_face": "421250205000097001045",
+     "v3001": "2",
+     "tot_dpp": "2",
+     "total_pess": "7",
+     "tot_endere": "3",
+     "cod_uf": "42",
+     "cod_mun": "4212502"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "entorno_face_cd22_sc_3001.fid--4e4a6c59_1a2819e52db_2513",
+    "geometry": {
+     "type": "MultiLineString",
+     "coordinates": [
+      [
+       [
+        -48.62102477,
+        -26.79364439
+       ],
+       [
+        -48.62075546,
+        -26.79366255
+       ]
+      ]
+     ]
+    },
+    "geometry_name": "geom",
+    "properties": {
+     "id": 84241,
+     "cod_setor": "421250205000073",
+     "cd_face": "014",
+     "cd_quadra": "004",
+     "dsc_locali": "PENHA",
+     "nm_tipo_lo": "BECO",
+     "nm_titulo_": null,
+     "nm_nome_lo": "SEM DENOMINACAO UM",
+     "cd_cep": "88385000",
+     "id_face": "421250205000073004014",
+     "v3001": "2",
+     "tot_dpp": "0",
+     "total_pess": "0",
+     "tot_endere": "1",
+     "cod_uf": "42",
+     "cod_mun": "4212502"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "entorno_face_cd22_sc_3001.fid--4e4a6c59_1a2819e52db_16b5",
+    "geometry": {
+     "type": "MultiLineString",
+     "coordinates": [
+      [
+       [
+        -48.62934116,
+        -26.78682925
+       ],
+       [
+        -48.62940805,
+        -26.78722056
+       ]
+      ]
+     ]
+    },
+    "geometry_name": "geom",
+    "properties": {
+     "id": 409769,
+     "cod_setor": "421250205000009",
+     "cd_face": "021",
+     "cd_quadra": "009",
+     "dsc_locali": "PENHA",
+     "nm_tipo_lo": "SERVIDAO",
+     "nm_titulo_": null,
+     "nm_nome_lo": "SEM DENOMINAÇÃO 1",
+     "cd_cep": "88385000",
+     "id_face": "421250205000009009021",
+     "v3001": "2",
+     "tot_dpp": "4",
+     "total_pess": "10",
+     "tot_endere": "7",
+     "cod_uf": "42",
+     "cod_mun": "4212502"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "entorno_face_cd22_sc_3001.fid--4e4a6c59_1a2819e52db_162b",
+    "geometry": {
+     "type": "MultiLineString",
+     "coordinates": [
+      [
+       [
+        -48.65903701,
+        -26.78078653
+       ],
+       [
+        -48.65902388,
+        -26.78075569
+       ],
+       [
+        -48.65897919,
+        -26.78070596
+       ],
+       [
+        -48.65885818,
+        -26.78063734
+       ],
+       [
+        -48.65877444,
+        -26.78059991
+       ],
+       [
+        -48.65867296,
+        -26.78056247
+       ],
+       [
+        -48.65855178,
+        -26.78055261
+       ],
+       [
+        -48.65846426,
+        -26.78056055
+       ],
+       [
+        -48.65809195,
+        -26.7806258
+       ],
+       [
+        -48.65804017,
+        -26.78060698
+       ],
+       [
+        -48.65799802,
+        -26.78058978
+       ],
+       [
+        -48.65795587,
+        -26.78051886
+       ],
+       [
+        -48.65790292,
+        -26.78017349
+       ],
+       [
+        -48.6578676,
+        -26.78011124
+       ],
+       [
+        -48.65783016,
+        -26.78006395
+       ],
+       [
+        -48.65778793,
+        -26.78003473
+       ],
+       [
+        -48.65771371,
+        -26.78001629
+       ],
+       [
+        -48.6576331,
+        -26.78002542
+       ],
+       [
+        -48.65756174,
+        -26.78004352
+       ],
+       [
+        -48.6573385,
+        -26.78015776
+       ]
+      ]
+     ]
+    },
+    "geometry_name": "geom",
+    "properties": {
+     "id": 160001,
+     "cod_setor": "421250205000008",
+     "cd_face": "018",
+     "cd_quadra": "001",
+     "dsc_locali": "NOSSA SENHORA DE FATIMA",
+     "nm_tipo_lo": "RUA",
+     "nm_titulo_": null,
+     "nm_nome_lo": "SEM NOME II",
+     "cd_cep": "88385000",
+     "id_face": "421250205000008001018",
+     "v3001": "2",
+     "tot_dpp": "1",
+     "total_pess": "3",
+     "tot_endere": "1",
+     "cod_uf": "42",
+     "cod_mun": "4212502"
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "entorno_face_cd22_sc_3001.fid--4e4a6c59_1a2819e52db_1ebd",
+    "geometry": {
+     "type": "MultiLineString",
+     "coordinates": [
+      [
+       [
+        -48.64432439,
+        -26.78358831
+       ],
+       [
+        -48.64442746,
+        -26.78404821
+       ]
+      ]
+     ]
+    },
+    "geometry_name": "geom",
+    "properties": {
+     "id": 409819,
+     "cod_setor": "421250205000052",
+     "cd_face": "007",
+     "cd_quadra": "007",
+     "dsc_locali": "RECANTO ARVOREDO",
+     "nm_tipo_lo": "RUA",
+     "nm_titulo_": null,
+     "nm_nome_lo": "PROJETADA T",
+     "cd_cep": "88385000",
+     "id_face": "421250205000052007007",
+     "v3001": "1",
+     "tot_dpp": "0",
+     "total_pess": "0",
+     "tot_endere": "1",
+     "cod_uf": "42",
+     "cod_mun": "4212502"
+    }
+   }
+  ]
+ },
+ "bora_3001": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "id": "entorno_face_cd22_sp_3001.fid--4e4a6c59_1a281a4f08a_1268",
+    "geometry": {
+     "type": "MultiLineString",
+     "coordinates": [
+      [
+       [
+        -50.54117352,
+        -22.26822836
+       ],
+       [
+        -50.54128583,
+        -22.26827855
+       ]
+      ]
+     ]
+    },
+    "geometry_name": "geom",
+    "properties": {
+     "fid": 1203084,
+     "cod_setor": "350720905000001",
+     "cd_face": "001",
+     "cd_quadra": "003",
+     "dsc_locali": "CENTRO",
+     "nm_tipo_lo": "SEM",
+     "nm_titulo_": null,
+     "nm_nome_lo": "DENOMINACAO",
+     "cd_cep": "19740000",
+     "id_face": "350720905000001003001",
+     "v3001": "2",
+     "tot_dpp": "0",
+     "total_pess": "0",
+     "tot_endere": "0",
+     "cod_uf": "35",
+     "cod_munici": "3507209"
+    }
+   }
+  ]
+ }
+}
