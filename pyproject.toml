@@ -1,21 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name = "brasil-municipal-mcp"
+name = "censo-entorno"
 version = "0.1.0"
-description = "Dados abertos municipais do Brasil via MCP, começando pelo entorno dos domicílios do Censo 2022 por trecho de rua"
+description = "Entorno dos domicílios do Censo 2022 (IBGE), trecho por trecho de rua: cliente do WFS, junção das 10 camadas, relatórios, exportação e servidor MCP"
 license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["mcp>=2", "httpx>=0.27"]
+dependencies = ["httpx>=0.27"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+mcp = ["mcp>=2"]
+dev = ["pytest>=8", "mcp>=2"]
 
 [project.scripts]
-brasil-municipal-mcp = "mcp_server:main"
+censo-entorno = "censo_entorno.cli:main"
+censo-entorno-mcp = "censo_entorno.mcp_server:main"
 
-[tool.setuptools]
-package-dir = {"" = "lib"}
-py-modules = ["entorno", "municipios", "mcp_server"]
+[project.urls]
+Repositorio = "https://github.com/tiagovignatti/censo-entorno"
+
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["lib"]
+pythonpath = ["src"]

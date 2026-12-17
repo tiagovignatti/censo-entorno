@@ -1,0 +1,8 @@
+#!/bin/sh
+# Start the MCP server (stdio). Uses the project's .venv when there is one.
+# sys.path[0] is the current directory under -c; it is replaced by src/ so a
+# file in whatever folder the client starts us from cannot shadow a module.
+here="$(cd "$(dirname "$0")/.." && pwd)"
+py="$here/.venv/bin/python"
+[ -x "$py" ] || py=python3
+exec "$py" -c 'import sys; sys.path[0] = sys.argv.pop(1); from censo_entorno.mcp_server import main; main()' "$here/src" "$@"

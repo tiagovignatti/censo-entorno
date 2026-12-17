@@ -1,36 +1,34 @@
-"""MCP server for Brazilian municipal open data.
+"""MCP server for the Censo 2022 street-level survey (entorno dos domicílios).
 
-First module: the Censo 2022 street-level survey (entorno dos domicílios) that
-IBGE opened face by face on 2026-12-16. See entorno.py for where the data
-comes from and what the codes mean.
+Needs the optional extra: pip install 'censo-entorno[mcp]'. Run it with
+`censo-entorno-mcp`, `bin/censo-entorno-mcp`, or point a client at:
 
-Run it with `bin/brasil-municipal-mcp`, or point a client at:
-
-    {"command": "/path/to/brasil-municipal-mcp/bin/brasil-municipal-mcp"}
+    {"command": "/path/to/censo-entorno/bin/censo-entorno-mcp"}
 
 Design note: the tools take a municipality and do the whole job (fetch ten
 layers, join them, summarise) rather than exposing the WFS. An agent paging
 through a GeoServer one call at a time would be slow and would get the joins
-wrong; the coarse tools keep that in entorno.py, where it is tested.
+wrong; the coarse tools keep that in the library, where it is tested.
 """
 
 import logging
-import os
-import sys
-
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 try:                                             # mcp >= 2
     from mcp.server.mcpserver import MCPServer as _Server
-except ImportError:                              # mcp 1.x called it FastMCP
-    from mcp.server.fastmcp import FastMCP as _Server
+except ImportError:
+    try:                                         # mcp 1.x called it FastMCP
+        from mcp.server.fastmcp import FastMCP as _Server
+    except ImportError as exc:
+        raise ImportError("o servidor MCP precisa do pacote mcp: "
+                          "pip install 'censo-entorno[mcp]'") from exc
 
-import entorno as E                     # noqa: E402
-from municipios import MunicipioNaoEncontrado  # noqa: E402
+import censo_entorno as E
+
+from .municipios import MunicipioNaoEncontrado
 
 logging.getLogger("httpx").setLevel(logging.WARNING)   # one line per WFS page is noise
 
-mcp = _Server("brasil-municipal")
+mcp = _Server("censo-entorno")
 _entorno = None
 
 
@@ -132,7 +130,7 @@ def entorno_exportar(municipio: str, uf: str | None = None, formato: str = "geoj
     do trecho) ou html (mapa pronto, colorido pelo item `foco`, para abrir no
     navegador e mostrar em reunião).
     `destino`: arquivo ou pasta; o padrão é ~/Downloads (ou a pasta da
-    variável BRASIL_MUNICIPAL_MCP_SAIDA).
+    variável CENSO_ENTORNO_SAIDA).
     """
     if foco not in E.FOCOS:
         return _erro("foco deve ser um de: %s" % ", ".join(E.FOCOS))

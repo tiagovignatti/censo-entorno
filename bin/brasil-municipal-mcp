@@ -1,6 +1,0 @@
-#!/bin/sh
-# Start the MCP server (stdio). Uses the project's .venv when there is one.
-here="$(cd "$(dirname "$0")/.." && pwd)"
-py="$here/.venv/bin/python"
-[ -x "$py" ] || py=python3
-exec "$py" "$here/lib/mcp_server.py" "$@"

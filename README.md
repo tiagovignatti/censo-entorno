@@ -1,16 +1,18 @@
-# brasil-municipal-mcp
+# censo-entorno
 
-Dados abertos dos municípios brasileiros, prontos para conversar com um
-assistente de IA (via [MCP](https://modelcontextprotocol.io)) ou para usar na
-linha de comando.
+A **Pesquisa Urbanística do Entorno dos Domicílios** do Censo 2022, que o IBGE
+passou a divulgar **trecho por trecho de rua** (face de quadra) em 16/12/2026:
+calçada, obstáculo na calçada, rampa para cadeirante, iluminação, pavimentação,
+bueiro, ponto de ônibus, ciclovia, circulação e árvores.
 
-O primeiro módulo usa a **Pesquisa Urbanística do Entorno dos Domicílios** do
-Censo 2022, que o IBGE passou a divulgar **trecho por trecho de rua** (face de
-quadra) em 16/12/2026: calçada, obstáculo na calçada, rampa para cadeirante,
-iluminação, pavimentação, bueiro, ponto de ônibus, ciclovia, circulação e
-árvores.
+Este projeto junta as 10 camadas que o IBGE publica separadas e entrega tudo
+numa linha por trecho, de três jeitos: como biblioteca Python, na linha de
+comando e como servidor [MCP](https://modelcontextprotocol.io), para conversar
+com um assistente de IA.
 
-## O que dá pra fazer
+Projeto independente, não é mantido pelo IBGE.
+
+## Ferramentas do servidor MCP
 
 | Ferramenta | Pra quê |
 |---|---|
@@ -36,31 +38,60 @@ Em resumo: 2 de 4 trechos sem calçada; 1 de 2 trechos com calçada têm rampa; 
 
 ```sh
 python3 -m venv .venv
-.venv/bin/pip install -e '.[dev]'
-.venv/bin/pytest            # roda offline, com dados reais gravados
+.venv/bin/pip install -e '.[dev]'   # biblioteca, CLI, servidor MCP e testes
+.venv/bin/pytest                    # roda offline, com dados reais gravados
 ```
+
+Só a biblioteca e a CLI dependem apenas do `httpx`; o servidor MCP é opcional
+(`pip install -e '.[mcp]'`).
 
 Linha de comando:
 
 ```sh
-.venv/bin/python lib/entorno.py raio-x Penha --uf SC
-.venv/bin/python lib/entorno.py rua Penha "Rua Araranguá" --uf SC
-.venv/bin/python lib/entorno.py exportar Penha --uf SC --formato html --foco calcada
+.venv/bin/censo-entorno raio-x Penha --uf SC
+.venv/bin/censo-entorno rua Penha "Rua Araranguá" --uf SC
+.venv/bin/censo-entorno exportar Penha --uf SC --formato html --foco calcada
+```
+
+Como biblioteca:
+
+```python
+import censo_entorno as ce
+
+e = ce.Entorno()
+mun = e.municipio("Penha", "SC")
+faces, avisos = e.faces(mun)          # uma Face por trecho, com os 10 itens
+print(ce.destaques(faces)[0])         # 41,3% dos trechos (35,9% dos moradores) não tinham calçada.
+ce.exportar(faces, mun, "geojson", "penha.geojson")
 ```
 
 No Claude Code:
 
 ```sh
-claude mcp add brasil-municipal -- /caminho/para/brasil-municipal-mcp/bin/brasil-municipal-mcp
+claude mcp add censo-entorno -- /caminho/para/censo-entorno/bin/censo-entorno-mcp
 ```
 
-Em outro cliente MCP: `{"command": "/caminho/para/brasil-municipal-mcp/bin/brasil-municipal-mcp"}`.
+Em outro cliente MCP: `{"command": "/caminho/para/censo-entorno/bin/censo-entorno-mcp"}`.
 
 A primeira consulta de um município baixa os dados do IBGE (10 camadas) e pode
 demorar: Penha (3.221 trechos) levou 17 s e Florianópolis (19.334 trechos)
-80 s, com 2 MB de cache. Depois fica em `~/.cache/brasil-municipal-mcp`
-(`BRASIL_MUNICIPAL_MCP_CACHE` muda isso). Exportações vão para `~/Downloads`
-(`BRASIL_MUNICIPAL_MCP_SAIDA` muda isso).
+80 s, com 2 MB de cache. Depois fica em `~/.cache/censo-entorno`
+(`CENSO_ENTORNO_CACHE` muda isso). Exportações vão para `~/Downloads`
+(`CENSO_ENTORNO_SAIDA` muda isso).
+
+## Organização do código
+
+| Módulo | O que faz |
+|---|---|
+| `censo_entorno/itens.py` | Os 10 itens, seus códigos, a fonte e as ressalvas. |
+| `censo_entorno/wfs.py` | Cliente do WFS: paginação, novas tentativas, cache em disco, nome da coluna do município em cada estado. |
+| `censo_entorno/faces.py` | Um trecho (face de quadra) e a junção das 10 camadas por `id_face`. |
+| `censo_entorno/relatorios.py` | Raio-x do município, ruas prioritárias, busca de rua e texto pro WhatsApp. |
+| `censo_entorno/exportacao.py` | GeoJSON, CSV e mapa HTML. |
+| `censo_entorno/municipios.py` | Nome ou código → município, pela API de localidades do IBGE. |
+| `censo_entorno/consulta.py` | `Entorno`: entra um município, saem os trechos já juntados. |
+| `censo_entorno/cli.py` | O comando `censo-entorno`. |
+| `censo_entorno/mcp_server.py` | As 4 ferramentas MCP (extra opcional `[mcp]`). |
 
 ## De onde vêm os dados
 

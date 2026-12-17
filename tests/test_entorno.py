@@ -9,8 +9,9 @@ import os
 import httpx
 import pytest
 
-import entorno as E
-from municipios import Municipio, MunicipioNaoEncontrado, normalizar, resolver
+import censo_entorno as E
+from censo_entorno import wfs
+from censo_entorno.municipios import Municipio, MunicipioNaoEncontrado, normalizar, resolver
 
 AQUI = os.path.dirname(__file__)
 FIX = json.load(open(os.path.join(AQUI, "fixtures", "penha_goias_ararangua.json"),
@@ -127,9 +128,9 @@ def test_desiste_com_mensagem_clara():
 def test_eixos_lat_lon_sao_corrigidos():
     feats = [{"geometry": {"type": "MultiLineString",
                            "coordinates": [[[-26.79, -48.61], [-26.80, -48.62]]]}}]
-    E._corrigir_eixos(feats)
+    wfs._corrigir_eixos(feats)
     assert feats[0]["geometry"]["coordinates"][0][0] == [-48.61, -26.79]
-    E._corrigir_eixos(feats)                          # already lon/lat: unchanged
+    wfs._corrigir_eixos(feats)                          # already lon/lat: unchanged
     assert feats[0]["geometry"]["coordinates"][0][0] == [-48.61, -26.79]
 
 
@@ -242,7 +243,7 @@ def test_municipios():
 def test_ferramentas_mcp_ponta_a_ponta():
     """The four tools are registered and one runs through the MCP layer."""
     import asyncio
-    import mcp_server
+    from censo_entorno import mcp_server
 
     async def rodar():
         nomes = {t.name for t in await mcp_server.mcp.list_tools()}
@@ -260,3 +261,15 @@ def test_ferramentas_mcp_ponta_a_ponta():
         mcp_server._entorno = None
     assert out["ok"] and out["municipio"] == "Penha/SC"
     assert out["ruas_prioritarias"]["ruas"][0]["rua"] == "Rua Ararangua"
+
+
+def test_biblioteca_nao_precisa_do_mcp():
+    """Importing the library must not pull in the optional mcp package."""
+    import subprocess
+    import sys
+    raiz = os.path.dirname(AQUI)
+    r = subprocess.run([sys.executable, "-I", "-c",
+                        "import sys; sys.path.insert(0, sys.argv[1]); import censo_entorno, "
+                        "censo_entorno.cli; print('mcp' in sys.modules)",
+                        os.path.join(raiz, "src")], capture_output=True, text=True, check=True)
+    assert r.stdout.strip() == "False"
