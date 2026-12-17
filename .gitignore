@@ -7,3 +7,4 @@ __pycache__/
 entorno_*.html
 !tests/fixtures/*
 HANDOFF.md
+_site/

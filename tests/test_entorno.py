@@ -273,3 +273,41 @@ def test_biblioteca_nao_precisa_do_mcp():
                         "censo_entorno.cli; print('mcp' in sys.modules)",
                         os.path.join(raiz, "src")], capture_output=True, text=True, check=True)
     assert r.stdout.strip() == "False"
+
+
+@pytest.mark.parametrize("chave,pct,esperado", [
+    # Penha/SC's real shares, live on 2026-12-16
+    ("calcada", 41.3, "4 em cada 10 trechos de rua de Penha não tinham calçada"),
+    ("arvores", 79.1, "8 em cada 10 trechos de rua de Penha não tinham uma única árvore"),
+    ("obstaculo", 53.2, "5 em cada 10 calçadas de Penha tinham obstáculo no caminho"),
+    ("rampa", 96.0, "96% das calçadas de Penha não tinham rampa para cadeirante"),
+    ("iluminacao", 8.3, "1 em cada 12 trechos de rua de Penha não tinha poste de luz"),
+    # edges: one in ten takes the singular, 0% and 100% stay as percentages
+    ("bueiro", 12.0, "1 em cada 10 trechos de rua de Penha não tinha bueiro"),
+    ("calcada", 0.0, "0% dos trechos de rua de Penha não tinham calçada"),
+    ("calcada", 100.0, "100% dos trechos de rua de Penha não tinham calçada"),
+])
+def test_titulo_fica_fiel_ao_numero(chave, pct, esperado):
+    from censo_entorno.pagina import titulo
+    assert titulo(chave, pct, "Penha") == esperado
+
+
+def test_site_estatico(tmp_path):
+    from censo_entorno.pagina import construir_site
+    e = E.Entorno(client=E.EntornoClient(http=servidor(), sleep=lambda s: None),
+                  municipios=[PENHA])
+    feitos = construir_site(e, ["Penha/SC"], str(tmp_path))
+    assert [x["slug"] for x in feitos] == ["penha-sc"]
+
+    d = json.load(open(tmp_path / "penha-sc" / "dados.json", encoding="utf-8"))
+    assert d["mun"] == "Penha/SC" and d["trechos"] == 8 and len(d["f"]) == 8
+    assert all(len(f[3]) == 10 for f in d["f"])                 # ten codes per face
+    assert d["focos"]["calcada"]["titulo"] == \
+        "4 em cada 10 trechos de rua de Penha não tinham calçada"   # 3 of 8 faces
+    assert d["ruas"][d["padrao"]][0] == "Rua Ararangua"         # most residents without sidewalk
+
+    pagina = (tmp_path / "penha-sc" / "index.html").read_text(encoding="utf-8")
+    indice = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert "{{" not in pagina and "{{" not in indice
+    assert "<title>Minha rua em Penha</title>" in pagina and "fetch('dados.json')" in pagina
+    assert 'href="penha-sc/"' in indice

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minha rua em {{NOME}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eef1);--sea:light-dark(#bfe3ee,#123341);
+ --brown:light-dark(#a8551b,#dc9c64);--mag:light-dark(#d6127e,#ff5aa5);--ok:light-dark(#13242e,#a9c9d6);
+ --tree:light-dark(#2f7d32,#72c476);--na:light-dark(#d3ccbc,#33454e);--muted:light-dark(#4b5b64,#a3b3bb);
+ --panel:light-dark(#ffffff,#112a35);--rule:light-dark(#e4dccb,#244250)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,6vw,50px);max-width:20ch}
+h2{font-size:clamp(22px,3.4vw,30px);margin-bottom:10px}
+p{margin:8px 0}
+a{color:inherit;text-decoration-color:var(--brown);text-underline-offset:3px}
+button,.btn{font:600 16px/1 Overpass,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+header{background:var(--sea)}
+.kick{font-weight:600;color:var(--brown);margin:0 0 10px}
+header p.sub{font-size:17px;max-width:60ch;margin-top:12px}
+main{display:grid;grid-template-columns:minmax(0,1fr)}
+#mapa{position:relative;height:min(52vh,560px);background:var(--bg);border-block:2px solid var(--ink);touch-action:none;overflow:hidden}
+#svg{width:100%;height:100%;display:block;cursor:grab}
+#base path,#sel path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#base path{stroke-width:1.5}
+#base .b{stroke:var(--ok)}#base .r{stroke:var(--mag)}#base .n{stroke:var(--na)}
+#base[data-f=arvores] .b{stroke:var(--tree)}
+#sel .h{stroke:var(--bg);stroke-width:10}
+#sel .s{stroke-width:5}#sel .s.b{stroke:var(--ok)}#sel .s.r{stroke:var(--mag)}#sel .s.n{stroke:var(--na)}
+#sel[data-f=arvores] .s.b{stroke:var(--tree)}
+#sel .t{stroke:var(--brown);stroke-width:9;stroke-opacity:.55}
+#marca{fill:none;stroke:var(--brown);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.ctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px}
+.ctl button{width:44px;padding:0;justify-content:center;font-size:22px}
+#tudo{position:absolute;right:10px;bottom:44px}
+#legenda{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 160px);background:var(--panel);border:2px solid var(--ink);border-radius:8px;padding:6px 10px;font-size:14px;line-height:1.5;pointer-events:none}
+#legenda div{display:flex;align-items:center}
+.k.s{background:transparent;border:3px solid var(--brown);height:12px;width:12px;border-radius:50%;margin:0 11px 0 5px}
+#etq{position:absolute;left:10px;top:10px;right:64px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none}
+#etq span{background:var(--panel);border:2px solid var(--ink);border-radius:8px;padding:6px 10px;font-weight:800;max-width:100%}
+#escala{position:absolute;right:10px;bottom:14px;font-size:13px;font-weight:600;text-align:right}
+#escala i{display:block;height:6px;border:2px solid var(--ink);border-top:0;margin-top:2px;margin-left:auto}
+#carga{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;color:var(--muted);text-align:center;padding:16px}
+.painel{padding:18px max(5vw,16px) 8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}
+.chips button{flex:none;border-color:var(--rule)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#frase{font-size:clamp(20px,3vw,26px);font-weight:800;line-height:1.2;margin:10px 0 6px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:15px}
+.k{display:inline-block;width:22px;height:5px;border-radius:3px;vertical-align:middle;margin-right:6px}
+.k.b{background:var(--ok)}.k.r{background:var(--mag)}.k.n{background:var(--na)}.k.g{background:var(--tree)}
+section{padding:22px max(5vw,16px);border-top:2px solid var(--rule)}
+label{display:block;font-weight:800;font-size:20px;margin-bottom:8px}
+input[type=search]{width:100%;font:16px Overpass,system-ui,sans-serif;min-height:48px;padding:0 14px;border:2px solid var(--ink);border-radius:10px;background:var(--panel);color:var(--ink)}
+#achadas{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#achadas button{border-color:var(--rule);font-weight:600}
+#achadas p{margin:0;color:var(--muted)}
+.meta{color:var(--muted);margin:0 0 12px}
+.res{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.res li{background:var(--sea);border-radius:8px;padding:6px 10px;font-weight:600}
+ol.trechos{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ol.trechos li{background:var(--panel);border:2px solid var(--rule);border-radius:12px;padding:12px 14px}
+ol.trechos li.on{border-color:var(--brown)}
+.cab{font-weight:800}
+.it{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 8px;font-size:15px}
+.it span{white-space:nowrap}
+.it i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--muted)}
+.it i.b{background:var(--ok)}.it i.r{background:var(--mag)}.it i.g{background:var(--tree)}
+.lk{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}
+.lk button{min-height:36px;padding:0 10px;border-width:1.5px;font-size:15px}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px}
+.acoes .zap{background:var(--ink);color:var(--bg)}
+#ok{color:var(--brown);font-weight:600;min-height:1.5em}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border:2px solid var(--rule);border-radius:10px;padding:12px;font:14px/1.45 Overpass,system-ui,sans-serif}
+.rk{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rk button{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;text-align:left;border:0;border-radius:8px;padding:8px 10px;min-height:44px;background:transparent;font-weight:600}
+.rk button:hover{background:var(--sea)}
+.rk .nm{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rk small{color:var(--muted);font-weight:400;font-size:14px}
+.bar{height:8px;background:var(--rule);border-radius:4px;overflow:hidden}
+.bar b{display:block;height:100%;background:var(--mag)}
+.nota{color:var(--muted);font-size:14px}
+.itens .rk .nm span:last-child{font-weight:800;color:var(--mag)}
+ul.ress{padding-left:20px;margin:6px 0}
+footer{padding:18px max(5vw,16px) 28px;color:var(--muted);font-size:14px}
+@media(min-width:960px){
+ main{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+ #mapa{position:sticky;top:0;height:100vh;max-height:none;border-block:0;border-right:2px solid var(--ink);grid-row:1/span 6}
+ main>*:not(#mapa){grid-column:2}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="band">
+ <p class="kick">Censo 2022, trecho por trecho, em {{ROTULO}}</p>
+ <h1 id="titulo">{{TITULO}}</h1>
+ <p class="sub">{{SUB}}</p>
+</header>
+<main>
+ <div id="mapa">
+  <svg id="svg" role="img" aria-label="Mapa dos trechos de rua de {{NOME}}, coloridos pelo item escolhido"></svg>
+  <div id="etq"></div>
+  <div class="ctl"><button id="mais" type="button" aria-label="Aproximar">+</button><button id="menos" type="button" aria-label="Afastar">−</button></div>
+  <button id="tudo" type="button">Cidade toda</button>
+  <div id="legenda" aria-label="Legenda das cores do mapa"></div>
+  <div id="escala"></div>
+  <p id="carga">Carregando os trechos…</p>
+ </div>
+ <div class="painel">
+  <div class="chips" id="chips" role="group" aria-label="Item mostrado no mapa"></div>
+  <p id="frase"></p>
+ </div>
+ <section id="sec-busca">
+  <form id="busca"><label for="q">Procure a sua rua</label>
+  <input id="q" type="search" placeholder="Ex.: Rua Goiás" autocomplete="off" enterkeyhint="search"></form>
+  <div id="achadas"></div>
+ </section>
+ <section id="rua"></section>
+ <section id="sec-rk"><h2 id="rk-t"></h2><ol class="rk" id="rk"></ol><p class="nota" id="rk-n"></p></section>
+ <section class="itens"><h2>Todos os itens, por moradores</h2><p class="meta">Parte dos moradores em trechos sem o item. Toque para ver no mapa.</p><ol class="rk" id="itens"></ol></section>
+ <section><h2>Ressalvas</h2><ul class="ress" id="ress"></ul>
+  <p class="nota" id="fonte"></p></section>
+</main>
+<footer><a href="../">Outros municípios</a> · Mapa desenhado a partir das linhas de cada trecho publicadas pelo IBGE, sem fundo de mapa. Gerado em {{GERADO}} com <a href="{{REPOSITORIO}}">censo-entorno</a> (código aberto, licença MIT), a partir do WFS público do IBGE. Projeto independente, não é mantido pelo IBGE.</footer>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = n => n.toLocaleString('pt-BR');
+const pct = x => String(x).replace('.', ',').replace(/,0$/, '');
+const FOCOS = [
+ ['calcada','Calçada','sem calçada','com calçada'],
+ ['arvores','Arborização','sem nenhuma árvore','com árvores'],
+ ['obstaculo','Obstáculo','com obstáculo na calçada','calçada livre'],
+ ['rampa','Rampa','sem rampa para cadeirante','com rampa'],
+ ['iluminacao','Iluminação','sem poste de luz','com poste de luz'],
+ ['pavimentacao','Pavimento','sem pavimento','pavimentada'],
+ ['bueiro','Bueiro','sem bueiro','com bueiro'],
+ ['ponto_onibus','Ônibus','sem ponto de ônibus','com ponto de ônibus'],
+ ['ciclovia','Bicicleta','sem sinalização para bicicleta','com sinalização para bicicleta']];
+const FK = Object.fromEntries(FOCOS.map(f => [f[0], f]));
+let D, V, VI = {}, porRua = [], nomeNorm = [], geo = [], paths = [];
+const st = {foco: 'calcada', rua: null, face: null, q: ''};
+let vb = {x: 0, y: 0, w: 1, h: 1};
+const svg = $('svg');
+
+/*MSG*/
+const cod = (f, k) => { const c = f[3][VI[k]]; return c === '_' ? '' : c; };
+function sit(f, k) {
+ const v = V[VI[k]], c = cod(f, k);
+ if (!(c in v.rot)) return 'na';
+ if (!v.bons.length) return 'neutro';
+ return v.bons.includes(c) ? 'bom' : 'ruim';
+}
+function partes(fs, k) {
+ const j = fs.filter(f => { const s = sit(f, k); return s === 'bom' || s === 'ruim'; });
+ return [j.length, j.filter(f => sit(f, k) === 'ruim').length];
+}
+function frases(f) {
+ return D.ordemFrases.map(k => { const t = V[VI[k]].fr[cod(f, k)]; return t ? t[0] + ' ' + t[1] : null; }).filter(Boolean);
+}
+const link = f => `https://www.openstreetmap.org/?mlat=${f[4]}&mlon=${f[5]}#map=19/${f[4]}/${f[5]}`;
+const mor = n => `${n} morador${n !== 1 ? 'es' : ''}`;
+function resumoRua(fs) {
+ const R = []; let p;
+ p = partes(fs, 'calcada'); if (p[0]) R.push(`${p[1]} de ${p[0]} trechos sem calçada`);
+ p = partes(fs, 'rampa'); if (p[0]) R.push(`${p[0] - p[1]} de ${p[0]} trechos com calçada têm rampa`);
+ p = partes(fs, 'arvores'); if (p[0]) R.push(`${p[1]} de ${p[0]} trechos sem árvores`);
+ return R;
+}
+function msg(si) {
+ const fs = porRua[si].map(i => D.f[i]), n = fs.length, s = n !== 1 ? 's' : '';
+ const tot = fs.reduce((a, f) => a + f[2], 0);
+ const L = [`*${D.ruas[si][0]}* — ${D.mun}`, `${n} trecho${s} observado${s} pelo IBGE no Censo 2022 · ${mor(tot)}`, ''];
+ fs.forEach((f, i) => {
+  let cab = `Trecho ${i + 1}`;
+  if (D.locs[f[1]]) cab += ` · ${D.locs[f[1]]}`;
+  L.push(cab + ` · ${mor(f[2])}`, frases(f).join(' · '), '📍 ' + link(f), '');
+ });
+ const R = resumoRua(fs);
+ if (R.length) L.push('Em resumo: ' + R.join('; ') + '.');
+ L.push('_Fonte: IBGE, Censo 2022 (dados de 2022, não de hoje). Poste de luz não quer dizer lâmpada funcionando._');
+ return L.join('\n');
+}
+/*FIM*/
+
+const TIPOS = new Set(['RUA','R','AVENIDA','AV','TRAVESSA','TV','SERVIDAO','ESTRADA','RODOVIA','ROD','ALAMEDA','AL','PRACA','LARGO','BECO','VIA']);
+const norm = t => (t || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^0-9A-Za-z]+/g, ' ').toUpperCase().trim().split(/\s+/).filter(Boolean);
+function buscar(q) {
+ let p = norm(q);
+ while (p.length > 1 && TIPOS.has(p[0])) p = p.slice(1);
+ if (!p.length) return [];
+ return D.ruas.map((r, i) => i).filter(i => p.every(x => nomeNorm[i].some(w => w.startsWith(x))))
+  .sort((a, b) => porRua[b].length - porRua[a].length);
+}
+
+function cls(s, k) { return s === 'ruim' ? 'r' : s === 'bom' ? 'b' : 'n'; }
+function ajustar() {
+ const r = svg.getBoundingClientRect(); if (!r.width) return;
+ const cy = vb.y + vb.h / 2; vb.h = vb.w * r.height / r.width; vb.y = cy - vb.h / 2; setVB();
+}
+function enquadrar(b, pad) {
+ const r = svg.getBoundingClientRect(), a = r.height / r.width || .6;
+ let w = Math.max(b[2] - b[0], 120) * (1 + pad), h = Math.max(b[3] - b[1], 120) * (1 + pad);
+ if (h / w > a) w = h / a; else h = w * a;
+ vb = {x: (b[0] + b[2]) / 2 - w / 2, y: (b[1] + b[3]) / 2 - h / 2, w, h}; setVB();
+}
+function caixa(idx) {
+ const b = [Infinity, Infinity, -Infinity, -Infinity];
+ idx.forEach(i => geo[i].forEach(l => l.forEach(([x, y]) => { b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); })));
+ return b;
+}
+function setVB() {
+ svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+ const s = vb.w / (svg.clientWidth || 1);
+ const m = $('marca'); if (m) m.setAttribute('r', 16 * s);
+ let km = [50, 100, 200, 500, 1000, 2000, 5000].find(d => d / s >= 60) || 5000;
+ $('escala').innerHTML = `${km >= 1000 ? km / 1000 + ' km' : km + ' m'}<i style="width:${Math.round(km / s)}px"></i>`;
+}
+function zoom(f, cx, cy) {
+ const r = svg.getBoundingClientRect(), s = vb.w / r.width;
+ const px = vb.x + (cx - r.left) * s, py = vb.y + (cy - r.top) * s;
+ const w = Math.min(Math.max(vb.w / f, 150), D.W * 2); f = vb.w / w;
+ vb = {x: px - (px - vb.x) / f, y: py - (py - vb.y) / f, w, h: vb.h / f}; setVB();
+}
+
+function desenhar() {
+ const base = D.f.map(f => `<path d="${esc(f[6])}"/>`).join('');
+ svg.innerHTML = `<g id="base">${base}</g><g id="sel"></g><circle id="marca" cx="0" cy="0" r="0" visibility="hidden"/>`;
+ paths = [...$('base').children];
+}
+function pintar() {
+ const k = st.foco;
+ $('base').setAttribute('data-f', k); $('sel').setAttribute('data-f', k);
+ D.f.forEach((f, i) => paths[i].setAttribute('class', cls(sit(f, k))));
+ const fk = FK[k], fo = D.focos[k];
+ $('chips').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+ $('frase').textContent = fo.frase;
+ $('titulo').textContent = fo.titulo;
+ $('legenda').innerHTML = `<div><i class="k r"></i>${esc(fk[2])}</div><div><i class="k ${k === 'arvores' ? 'g' : 'b'}"></i>${esc(fk[3])}</div><div><i class="k n"></i>não se aplica ou sem dado</div><div><i class="k s"></i>rua escolhida</div>`;
+ $('rk-t').textContent = `Ruas com mais moradores em trechos ${fk[2]}`;
+ const max = Math.max(1, ...fo.ranking.map(r => r[1]));
+ $('rk').innerHTML = fo.ranking.map(([si, m, r, t]) => `<li><button type="button" data-s="${si}"><span class="nm"><span>${esc(D.ruas[si][0])}</span><small>${num(m)} moradores, ${r} de ${t} trechos</small></span><span class="bar"><b style="width:${(100 * m / max).toFixed(1)}%"></b></span></button></li>`).join('');
+ $('rk-n').textContent = fo.semNome ? `${num(fo.semNome)} trechos ${fk[2]} em ruas sem nome no cadastro do IBGE ficaram fora da lista.` : '';
+ marcarRua();
+ salvar();
+}
+function marcarRua() {
+ const g = $('sel'), m = $('marca');
+ if (st.rua == null) { g.innerHTML = ''; m.setAttribute('visibility', 'hidden'); $('etq').innerHTML = ''; return; }
+ const idx = porRua[st.rua];
+ g.innerHTML = idx.map(i => `<path class="h" d="${esc(D.f[i][6])}"/>`).join('') +
+  (st.face != null ? `<path class="t" d="${esc(D.f[st.face][6])}"/>` : '') +
+  idx.map(i => `<path class="s ${cls(sit(D.f[i], st.foco))}" d="${esc(D.f[i][6])}"/>`).join('');
+ const b = caixa(idx);
+ m.setAttribute('cx', (b[0] + b[2]) / 2); m.setAttribute('cy', (b[1] + b[3]) / 2); m.setAttribute('visibility', 'visible');
+ $('etq').innerHTML = `<span>${esc(D.ruas[st.rua][0])}</span>`;
+}
+
+function mostrarRua(si, zoomar, face) {
+ st.rua = si; st.face = face ?? null;
+ const idx = porRua[si], fs = idx.map(i => D.f[i]);
+ const tot = fs.reduce((a, f) => a + f[2], 0);
+ const locs = [...new Set(fs.map(f => D.locs[f[1]]).filter(Boolean))];
+ const R = resumoRua(fs);
+ const itens = f => D.ordemFrases.map(k => {
+  const t = V[VI[k]].fr[cod(f, k)]; if (!t) return '';
+  const s = sit(f, k), c = s === 'ruim' ? 'r' : s === 'bom' ? (k === 'arvores' ? 'g' : 'b') : '';
+  return `<span><i class="${c}"></i>${esc(t[1])}</span>`;
+ }).join('');
+ $('rua').innerHTML = `<h2>${esc(D.ruas[si][0])}</h2>
+  <p class="meta">${idx.length} trecho${idx.length !== 1 ? 's' : ''}, ${num(tot)} morador${tot !== 1 ? 'es' : ''}${locs.length ? ', ' + esc(locs.join(', ')) : ''}</p>
+  ${R.length ? `<ul class="res">${R.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+  <ol class="trechos">${idx.map((i, n) => { const f = D.f[i]; return `<li id="t${i}"${i === st.face ? ' class="on"' : ''}>
+   <div class="cab">Trecho ${n + 1}${D.locs[f[1]] ? ', ' + esc(D.locs[f[1]]) : ''}, ${esc(mor(f[2]))}</div>
+   <div class="it">${itens(f)}</div>
+   <div class="lk"><button type="button" data-f="${i}">Ver no mapa</button><a href="${esc(link(f))}" target="_blank" rel="noopener">Abrir no OpenStreetMap</a></div></li>`; }).join('')}</ol>
+  <div class="acoes"><button type="button" id="copiar">Copiar mensagem</button><a class="btn zap" id="zap" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg(si))}">Enviar no WhatsApp</a></div>
+  <p id="ok" class="meta" aria-live="polite"></p>
+  <details><summary>Ver a mensagem</summary><pre id="msg">${esc(msg(si))}</pre></details>`;
+ marcarRua();
+ if (zoomar) enquadrar(caixa(face != null ? [face] : idx), face != null ? 3 : .5);
+ salvar();
+}
+
+function copiar(texto, ok, alvo) {
+ const falhou = () => { $(ok).textContent = 'Não deu para copiar daqui. Selecione o texto e copie.'; if (alvo) { $(alvo).closest('details') && ($(alvo).closest('details').open = true); const r = document.createRange(); r.selectNodeContents($(alvo)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } };
+ try { navigator.clipboard.writeText(texto).then(() => $(ok).textContent = 'Copiado.', falhou); } catch (e) { falhou(); }
+}
+
+function tocar(cx, cy) {
+ const r = svg.getBoundingClientRect(), s = vb.w / r.width;
+ const px = vb.x + (cx - r.left) * s, py = vb.y + (cy - r.top) * s;
+ let best = -1, bd = (22 * s) ** 2;
+ geo.forEach((ls, i) => ls.forEach(l => { for (let j = 0; j < l.length; j++) {
+  const a = l[j], b = l[j + 1] || a, dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy;
+  const t = L ? Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / L)) : 0;
+  const d = (a[0] + t * dx - px) ** 2 + (a[1] + t * dy - py) ** 2;
+  if (d < bd) { bd = d; best = i; } } }));
+ if (best >= 0) mostrarRua(D.f[best][0], false, best);
+}
+
+function salvar() {
+ window.claude?.hot?.snapshot?.(() => ({foco: st.foco, rua: st.rua, face: st.face, q: $('q').value}));
+ try { localStorage.setItem('censo-entorno-' + D.codigo, JSON.stringify({foco: st.foco, rua: st.rua == null ? null : D.ruas[st.rua][0]})); } catch (e) {}
+}
+
+function preparar() {
+ V = D.vars; V.forEach((v, i) => VI[v.k] = i);
+ D.ruas.forEach(() => porRua.push([]));
+ D.f.forEach((f, i) => porRua[f[0]].push(i));
+ nomeNorm = D.ruas.map(r => norm(r[0]));
+ geo = D.f.map(f => f[6].split('M').filter(Boolean).map(seg => {
+  const [m, l] = seg.split('l'); let [x, y] = m.split(' ').map(Number); const pts = [[x, y]];
+  const d = (l || '').trim().split(/\s+/).map(Number);
+  for (let j = 0; j + 1 < d.length; j += 2) { x += d[j]; y += d[j + 1]; pts.push([x, y]); }
+  return pts; }));
+ $('chips').innerHTML = FOCOS.map(f => `<button type="button" data-k="${f[0]}" aria-pressed="false">${esc(f[1])}</button>`).join('');
+ $('itens').innerHTML = FOCOS.map(f => { const fo = D.focos[f[0]]; return `<li><button type="button" data-k="${f[0]}"><span class="nm"><span>${esc(f[1])} <small>${esc(f[2])}</small></span><span>${pct(fo.pm)}%</span></span><span class="bar"><b style="width:${fo.pm}%"></b></span></button></li>`; }).join('');
+ $('ress').innerHTML = D.ressalvas.map(x => `<li>${esc(x)}</li>`).join('');
+ $('fonte').innerHTML = `Fonte: ${esc(D.fonte)}. <a href="${esc(D.nota)}" target="_blank" rel="noopener">Nota metodológica do IBGE</a>.`;
+}
+
+function iniciar(dados) {
+ desenhar();
+ vb = {x: 0, y: 0, w: D.W, h: D.H};
+ enquadrar([0, 0, D.W, D.H], .04);
+ let salvo = {};
+ try { salvo = JSON.parse(localStorage.getItem('censo-entorno-' + D.codigo) || '{}') || {}; } catch (e) {}
+ if (FK[dados.foco]) st.foco = dados.foco; else if (FK[salvo.foco]) st.foco = salvo.foco;
+ let r = Number.isInteger(dados.rua) && D.ruas[dados.rua] ? dados.rua : D.ruas.findIndex(x => x[0] === salvo.rua);
+ if (r < 0 && D.padrao != null) r = D.padrao;
+ if (dados.q) { $('q').value = dados.q; achar(); }
+ pintar();
+ if (r >= 0) mostrarRua(r, false, Number.isInteger(dados.face) ? dados.face : null);
+ $('carga').remove();
+ new ResizeObserver(ajustar).observe(svg);
+}
+
+function achar() {
+ const q = $('q').value, res = buscar(q);
+ if (!q.trim()) { $('achadas').innerHTML = ''; return; }
+ $('achadas').innerHTML = res.length ? res.slice(0, 8).map(i => `<button type="button" data-s="${i}">${esc(D.ruas[i][0])} <small>(${porRua[i].length} trechos)</small></button>`).join('') + (res.length > 8 ? `<p>e mais ${res.length - 8}</p>` : '')
+  : '<p>Nenhuma rua com esse nome nos trechos pesquisados pelo IBGE.</p>';
+ if (res.length === 1) mostrarRua(res[0], true);
+ salvar();
+}
+
+$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.foco = b.dataset.k; pintar(); if (st.rua != null) mostrarRua(st.rua, false, st.face); } });
+$('itens').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.foco = b.dataset.k; pintar(); if (st.rua != null) mostrarRua(st.rua, false, st.face); $('mapa').scrollIntoView({block: 'start'}); } });
+$('rk').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { mostrarRua(+b.dataset.s, true); $('rua').scrollIntoView({block: 'start'}); } });
+$('achadas').addEventListener('click', e => { const b = e.target.closest('button'); if (b) mostrarRua(+b.dataset.s, true); });
+$('busca').addEventListener('submit', e => { e.preventDefault(); const r = buscar($('q').value); if (r.length) mostrarRua(r[0], true); $('q').blur(); });
+$('q').addEventListener('input', achar);
+$('rua').addEventListener('click', e => {
+ const b = e.target.closest('button'); if (!b) return;
+ if (b.id === 'copiar') copiar(msg(st.rua), 'ok', 'msg');
+ else if (b.dataset.f) { mostrarRua(st.rua, true, +b.dataset.f); $('mapa').scrollIntoView({block: 'start'}); }
+});
+$('mais').addEventListener('click', () => { const r = svg.getBoundingClientRect(); zoom(1.6, r.left + r.width / 2, r.top + r.height / 2); });
+$('menos').addEventListener('click', () => { const r = svg.getBoundingClientRect(); zoom(1 / 1.6, r.left + r.width / 2, r.top + r.height / 2); });
+$('tudo').addEventListener('click', () => enquadrar([0, 0, D.W, D.H], .04));
+svg.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * .0015), e.clientX, e.clientY); }, {passive: false});
+const P = new Map(); let andou = 0;
+svg.addEventListener('pointerdown', e => { svg.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]); if (P.size === 1) andou = 0; });
+svg.addEventListener('pointermove', e => {
+ if (!P.has(e.pointerId)) return;
+ const ant = P.get(e.pointerId), nov = [e.clientX, e.clientY];
+ if (P.size === 1) {
+  const s = vb.w / svg.clientWidth;
+  vb.x -= (nov[0] - ant[0]) * s; vb.y -= (nov[1] - ant[1]) * s; setVB();
+  andou += Math.abs(nov[0] - ant[0]) + Math.abs(nov[1] - ant[1]);
+ } else if (P.size === 2) {
+  const outro = [...P.entries()].find(([k]) => k !== e.pointerId)[1];
+  const d0 = Math.hypot(ant[0] - outro[0], ant[1] - outro[1]), d1 = Math.hypot(nov[0] - outro[0], nov[1] - outro[1]);
+  if (d0 > 0) zoom(d1 / d0, (nov[0] + outro[0]) / 2, (nov[1] + outro[1]) / 2);
+  andou += 99;
+ }
+ P.set(e.pointerId, nov);
+});
+const solta = e => { if (P.size === 1 && P.has(e.pointerId) && andou < 8 && e.type === 'pointerup') tocar(e.clientX, e.clientY); P.delete(e.pointerId); };
+svg.addEventListener('pointerup', solta);
+svg.addEventListener('pointercancel', solta);
+
+async function carregar() {
+ const r = await fetch('dados.json');
+ if (!r.ok || !r.body) throw new Error('HTTP ' + r.status);
+ const rd = r.body.getReader(), partes = []; let n = 0;
+ for (;;) { const {done, value} = await rd.read(); if (done) break; partes.push(value); n += value.length; $('carga').textContent = `Carregando os trechos… ${Math.round(n / 1024)} KB`; }
+ return JSON.parse(new TextDecoder().decode(new Uint8Array(await new Blob(partes).arrayBuffer())));
+}
+carregar().then(d => {
+ D = d; preparar();
+ const h = window.claude?.hot;
+ h?.ready ? h.ready(iniciar) : iniciar(h?.data ?? {});
+}).catch(e => { $('carga').textContent = 'Não consegui carregar os dados (' + e.message + '). Recarregue a página.'; });
+}
+</script>
+</body>
+</html>

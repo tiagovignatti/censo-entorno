@@ -1,0 +1,5 @@
+# Municípios publicados no GitHub Pages, um por linha ("Nome/UF" ou código IBGE).
+# Cada um baixa 10 camadas do WFS do IBGE na primeira vez; o servidor é frágil,
+# então acrescente poucos de cada vez. Cidades grandes (Rio, São Paulo) pedem
+# um teste antes: o mapa desenha um traço por trecho.
+Penha/SC

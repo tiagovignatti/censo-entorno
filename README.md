@@ -12,6 +12,9 @@ com um assistente de IA.
 
 Projeto independente, não é mantido pelo IBGE.
 
+**Veja funcionando:** https://tiagovignatti.github.io/censo-entorno/ — procure a
+sua rua, veja o mapa colorido por item e mande o resultado no WhatsApp.
+
 ## Ferramentas do servidor MCP
 
 | Ferramenta | Pra quê |
@@ -65,6 +68,13 @@ print(ce.destaques(faces)[0])         # 41,3% dos trechos (35,9% dos moradores) 
 ce.exportar(faces, mun, "geojson", "penha.geojson")
 ```
 
+Página "minha rua" de um ou mais municípios, pronta para hospedar em qualquer
+servidor de arquivos estáticos (uma pasta por município e uma página inicial):
+
+```sh
+.venv/bin/censo-entorno site "Penha/SC" --destino _site
+```
+
 No Claude Code:
 
 ```sh
@@ -90,8 +100,17 @@ demorar: Penha (3.221 trechos) levou 17 s e Florianópolis (19.334 trechos)
 | `censo_entorno/exportacao.py` | GeoJSON, CSV e mapa HTML. |
 | `censo_entorno/municipios.py` | Nome ou código → município, pela API de localidades do IBGE. |
 | `censo_entorno/consulta.py` | `Entorno`: entra um município, saem os trechos já juntados. |
+| `censo_entorno/pagina.py` | A página "minha rua" (modelos em `censo_entorno/modelos/`). |
 | `censo_entorno/cli.py` | O comando `censo-entorno`. |
 | `censo_entorno/mcp_server.py` | As 4 ferramentas MCP (extra opcional `[mcp]`). |
+
+## Página pública (GitHub Pages)
+
+A cada push na `main`, o GitHub Actions (`.github/workflows/pages.yml`) roda os
+testes, gera as páginas dos municípios listados em `site/municipios.txt` e
+publica em https://tiagovignatti.github.io/censo-entorno/. Para incluir um
+município, acrescente uma linha nesse arquivo. Os dados do IBGE ficam em cache
+entre as execuções, então só o município novo é baixado.
 
 ## De onde vêm os dados
 

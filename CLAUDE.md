@@ -13,6 +13,11 @@ The package is `src/censo_entorno/`; the README has a table of its modules.
 - `cli.py` and `mcp_server.py` are thin layers on top. The MCP tools are coarse
   on purpose: one call does the whole job; the fiddly parts live in the library
   where they are tested.
+- `pagina.py` + `modelos/` — the static "minha rua" page; `censo-entorno site`
+  builds it. `.github/workflows/pages.yml` publishes the municipalities in
+  `site/municipios.txt` to GitHub Pages on every push to main. Each new line
+  there makes CI download that municipality from IBGE: ask Tiago before adding
+  big cities.
 - `bin/censo-entorno-mcp` — stdio launcher (uses `.venv` if present).
 - `tests/` — offline tests on real responses captured from the WFS.
 

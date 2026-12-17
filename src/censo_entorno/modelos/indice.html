@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minha rua no Censo 2022</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eef1);--sea:light-dark(#bfe3ee,#123341);
+ --brown:light-dark(#a8551b,#dc9c64);--mag:light-dark(#d6127e,#ff5aa5);--muted:light-dark(#4b5b64,#a3b3bb);
+ --panel:light-dark(#ffffff,#112a35);--rule:light-dark(#e4dccb,#244250)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,5vw,56px) max(5vw,16px)}
+header{background:var(--sea)}
+.kick{font-weight:600;color:var(--brown);margin:0 0 10px}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;font-weight:800;margin:0;max-width:18ch}
+header p{font-size:17px;max-width:60ch}
+a{color:inherit;text-decoration-color:var(--brown);text-underline-offset:3px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:820px}
+li a{display:grid;gap:4px;padding:16px 18px;background:var(--panel);border:2px solid var(--rule);border-radius:12px;text-decoration:none}
+li a:hover,li a:focus-visible{border-color:var(--ink);outline:none}
+li b{font-size:22px;font-weight:800}
+li span{font-size:18px;font-weight:600;color:var(--mag)}
+li small{color:var(--muted);font-size:14px}
+footer{padding:18px max(5vw,16px) 28px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="band">
+ <p class="kick">Censo 2022, trecho por trecho</p>
+ <h1>Como estava a sua rua no Censo 2022</h1>
+ <p>Calçada, rampa, iluminação, árvores e mais seis itens que o IBGE observou em cada trecho de rua. Escolha o município, procure a sua rua e mande o resultado no WhatsApp.</p>
+</header>
+<main class="band"><ul>{{ITENS}}</ul></main>
+<footer>Gerado em {{GERADO}} com <a href="{{REPOSITORIO}}">censo-entorno</a> (código aberto, licença MIT), a partir do WFS público do IBGE. Fonte: IBGE, Censo Demográfico 2022, Pesquisa Urbanística do Entorno dos Domicílios. Projeto independente, não é mantido pelo IBGE.</footer>
+</body>
+</html>

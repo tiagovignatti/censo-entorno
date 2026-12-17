@@ -19,9 +19,24 @@ def main(argv=None):
     c = sub.add_parser("exportar"); c.add_argument("municipio"); c.add_argument("--uf")
     c.add_argument("--formato", default="geojson", choices=["geojson", "csv", "html"])
     c.add_argument("--foco", default="calcada", choices=FOCOS); c.add_argument("--destino")
+    d = sub.add_parser("site", help="página 'minha rua' de cada município, para hospedar")
+    d.add_argument("municipios", nargs="*", help='ex.: "Penha/SC"')
+    d.add_argument("--lista", help="arquivo com um município por linha (# comenta)")
+    d.add_argument("--destino", default="_site")
     args = ap.parse_args(argv)
 
     e = Entorno()
+    if args.cmd == "site":
+        from .pagina import construir_site
+        consultas = list(args.municipios)
+        if args.lista:
+            with open(args.lista, encoding="utf-8") as fh:
+                consultas += [x.split("#")[0].strip() for x in fh if x.split("#")[0].strip()]
+        if not consultas:
+            ap.error("informe ao menos um município, ou --lista")
+        for x in construir_site(e, consultas, args.destino):
+            print("%s: %s/%s/ (%d trechos)" % (x["municipio"], args.destino, x["slug"], x["trechos"]))
+        return 0
     mun = e.municipio(args.municipio, args.uf)
     faces, avisos = e.faces(mun)
     for x in avisos:

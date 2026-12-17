@@ -1,0 +1,60 @@
+# Builds the "minha rua" pages for the municipalities in site/municipios.txt
+# and publishes them to GitHub Pages.
+name: Página no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar
+        run: pip install -e '.[dev]'
+
+      - name: Testes (offline)
+        run: pytest -q
+
+      # The data is a fixed 2022 snapshot and IBGE's server is fragile, so the
+      # layers stay cached between runs; a new municipality downloads only its own.
+      - name: Cache dos dados do IBGE
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/censo-entorno
+          key: ibge-${{ hashFiles('site/municipios.txt') }}
+          restore-keys: ibge-
+
+      - name: Gerar as páginas
+        run: censo-entorno site --lista site/municipios.txt --destino _site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4
