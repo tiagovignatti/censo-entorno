@@ -34,15 +34,33 @@ jobs:
 
       # The data is a fixed 2022 snapshot and IBGE's server is fragile, so the
       # layers stay cached between runs; a new municipality downloads only its own.
+      # The cache is saved even when the build fails halfway (a big city is
+      # hundreds of requests), and only when something new was downloaded.
       - name: Cache dos dados do IBGE
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: ~/.cache/censo-entorno
-          key: ibge-${{ hashFiles('site/municipios.txt') }}
+          key: ibge-${{ github.run_id }}
           restore-keys: ibge-
+
+      - name: Arquivos no cache antes
+        id: antes
+        run: echo "lista=$(find ~/.cache/censo-entorno -type f 2>/dev/null | sort | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
 
       - name: Gerar as páginas
         run: censo-entorno site --lista site/municipios.txt --destino _site
+
+      - name: Arquivos no cache depois
+        id: depois
+        if: always()
+        run: echo "lista=$(find ~/.cache/censo-entorno -type f 2>/dev/null | sort | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+
+      - name: Guardar o que foi baixado
+        if: always() && steps.antes.outputs.lista != steps.depois.outputs.lista
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/censo-entorno
+          key: ibge-${{ github.run_id }}-${{ github.run_attempt }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

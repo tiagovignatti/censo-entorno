@@ -135,7 +135,12 @@ class EntornoClient:
             # launch-day failures: an XML exception report with HTTP 200
             engasgo = ("ExceptionReport" in corpo[:2000] if xml
                        else corpo.startswith("<"))
-            if r.status_code >= 500 or (r.status_code == 200 and engasgo):
+            # 2026-12-17: every data request waited 20 s and came back as HTTP
+            # 400 NoApplicableCode "(details omitted)", Penha included, while
+            # DescribeFeatureType answered at once: the database behind
+            # GeoServer timing out, not a bad request
+            banco = r.status_code == 400 and 'exceptionCode="NoApplicableCode"' in corpo[:2000]
+            if r.status_code >= 500 or banco or (r.status_code == 200 and engasgo):
                 ultimo = "HTTP %d: %s" % (r.status_code, corpo[:300])
                 continue
             if r.status_code != 200:

@@ -24,9 +24,13 @@ def esquema(uf):
     return open(os.path.join(AQUI, "fixtures", "describe_%s.xsd" % uf), encoding="utf-8").read()
 
 
-def servidor(falhas_antes=0, registro=None):
+ERRO_BANCO = open(os.path.join(AQUI, "fixtures", "erro_banco_400.xml"), encoding="utf-8").read()
+
+
+def servidor(falhas_antes=0, registro=None, erro_banco=False):
     """A fake GeoServer: serves the fixture layer named in typeNames, honouring
-    count/startIndex, after `falhas_antes` launch-day style XML errors."""
+    count/startIndex, after `falhas_antes` failures: launch-day style XML with
+    HTTP 200, or with `erro_banco` the real HTTP 400 of a database timeout."""
     estado = {"falhas": falhas_antes}
 
     def handler(request):
@@ -35,6 +39,8 @@ def servidor(falhas_antes=0, registro=None):
             registro.append(q)
         if estado["falhas"]:
             estado["falhas"] -= 1
+            if erro_banco:
+                return httpx.Response(400, text=ERRO_BANCO)
             return httpx.Response(200, text='<?xml version="1.0" ?><ServiceExceptionReport>'
                                   "Cannot get a connection, pool error Timeout waiting for "
                                   "idle object</ServiceExceptionReport>")
@@ -117,6 +123,15 @@ def test_tenta_de_novo_quando_o_ibge_engasga():
     cli = E.EntornoClient(http=servidor(falhas_antes=2), sleep=esperas.append, pausa=1)
     assert len(cli.camada("SC", "2004", "4212502")) == 8
     assert esperas == [1, 2]
+
+
+def test_tenta_de_novo_quando_o_banco_do_ibge_nao_responde():
+    """The HTTP 400 NoApplicableCode of 2026-12-17 is a timeout, not a refusal."""
+    esperas = []
+    cli = E.EntornoClient(http=servidor(falhas_antes=3, erro_banco=True),
+                          sleep=esperas.append, pausa=1)
+    assert len(cli.camada("SC", "2004", "4212502")) == 8
+    assert esperas == [1, 2, 4]
 
 
 def test_desiste_com_mensagem_clara():
