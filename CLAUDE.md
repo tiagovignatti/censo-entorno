@@ -17,7 +17,10 @@ The package is `src/censo_entorno/`; the README has a table of its modules.
   builds it. `.github/workflows/pages.yml` publishes the municipalities in
   `site/municipios.txt` to GitHub Pages on every push to main. Each new line
   there makes CI download that municipality from IBGE: ask Tiago before adding
-  big cities.
+  big cities. The map paints the faces on a canvas, by grid cell and colour:
+  one SVG element per face was already slow in Florianópolis (19 thousand
+  faces) and Rio has 152 thousand. The SVG on top only holds the chosen
+  street and the markers.
 - `bin/censo-entorno-mcp` — stdio launcher (uses `.venv` if present).
 - `tests/` — offline tests on real responses captured from the WFS.
 

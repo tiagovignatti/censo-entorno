@@ -304,7 +304,16 @@ def test_biblioteca_nao_precisa_do_mcp():
 ])
 def test_titulo_fica_fiel_ao_numero(chave, pct, esperado):
     from censo_entorno.pagina import titulo
-    assert titulo(chave, pct, "Penha") == esperado
+    assert titulo(chave, pct, "de Penha") == esperado
+
+
+def test_rio_de_janeiro_leva_artigo():
+    from censo_entorno.pagina import de, em, titulo
+    rio = Municipio("3304557", "Rio de Janeiro", "RJ")
+    assert (de(rio), em(rio, True)) == ("do Rio de Janeiro", "no Rio de Janeiro/RJ")
+    assert (de(PENHA), em(PENHA, True)) == ("de Penha", "em Penha/SC")
+    assert titulo("calcada", 20.0, de(rio)) == \
+        "2 em cada 10 trechos de rua do Rio de Janeiro não tinham calçada"
 
 
 def test_site_estatico(tmp_path):
@@ -325,7 +334,13 @@ def test_site_estatico(tmp_path):
     indice = (tmp_path / "index.html").read_text(encoding="utf-8")
     assert "{{" not in pagina and "{{" not in indice
     assert "<title>Minha rua em Penha</title>" in pagina and "fetch('dados.json')" in pagina
+    assert 'data-bytes="%d"' % os.path.getsize(tmp_path / "penha-sc" / "dados.json") in pagina
     assert 'href="penha-sc/"' in indice
+    # comparison table: one row per item, the page's own share of residents
+    assert indice.count('<tr><th scope="row">') == 9 and indice.count("<h3>") == 9
+    assert feitos[0]["focos"]["calcada"]["pm"] == d["focos"]["calcada"]["pm"] == 23.5
+    assert '<h3>Sem calçada</h3><ul><li><span>Penha/SC</span><i><b style="width:23.5%"></b></i><span>23,5%</span>' in indice
+    assert '<th scope="row">Sem calçada</th><td>23,5%</td>' in indice
 
 
 def test_projecao_da_pagina_cai_no_trecho():

@@ -40,11 +40,37 @@ FRASES_FOCO = {
     "ponto_onibus": "não tinham ponto de ônibus ou van",
     "ciclovia": "não tinham sinalização para bicicleta",
 }
+# Row labels of the comparison table on the index page.
+COMPARACAO = {
+    "calcada": "Sem calçada", "arvores": "Sem nenhuma árvore",
+    "obstaculo": "Com obstáculo na calçada", "rampa": "Sem rampa para cadeirante",
+    "iluminacao": "Sem poste de luz", "pavimentacao": "Sem pavimento",
+    "bueiro": "Sem bueiro", "ponto_onibus": "Sem ponto de ônibus",
+    "ciclovia": "Sem sinalização para bicicleta",
+}
+
+# Municipalities whose name takes an article: "no Rio de Janeiro", "do Recife".
+ARTIGOS = {"Rio de Janeiro/RJ": "o", "Recife/PE": "o"}
 
 
-def titulo(chave, pct, nome):
+def de(municipio, com_uf=False):
+    """'de Penha', 'do Rio de Janeiro'."""
+    artigo = ARTIGOS.get(municipio.rotulo, "")
+    return "%s %s" % ({"o": "do", "a": "da"}.get(artigo, "de"),
+                      municipio.rotulo if com_uf else municipio.nome)
+
+
+def em(municipio, com_uf=False):
+    """'em Penha', 'no Rio de Janeiro'."""
+    artigo = ARTIGOS.get(municipio.rotulo, "")
+    return "%s %s" % ({"o": "no", "a": "na"}.get(artigo, "em"),
+                      municipio.rotulo if com_uf else municipio.nome)
+
+
+def titulo(chave, pct, de_nome):
     """A headline that stays true to the number: '4 em cada 10 trechos...'.
 
+    `de_nome` is the municipality after its preposition, as de() gives it.
     Under 10% it says '1 em cada N'; from 95% on it gives the percentage, since
     '10 em cada 10' would round away the faces that do have the item.
     """
@@ -53,11 +79,11 @@ def titulo(chave, pct, nome):
     artigo = "das" if calcadas else "dos"
     plural, singular = TITULOS[chave]
     if pct == 0 or pct >= 95:
-        return "%s%% %s %s de %s %s" % (_fmt(pct), artigo, alvo, nome, plural)
+        return "%s%% %s %s %s %s" % (_fmt(pct), artigo, alvo, de_nome, plural)
     if pct < 10:
-        return "1 em cada %d %s de %s %s" % (round(100 / pct), alvo, nome, singular)
+        return "1 em cada %d %s %s %s" % (round(100 / pct), alvo, de_nome, singular)
     n = round(pct / 10)
-    return "%d em cada 10 %s de %s %s" % (n, alvo, nome, plural if n > 1 else singular)
+    return "%d em cada 10 %s %s %s" % (n, alvo, de_nome, plural if n > 1 else singular)
 
 
 def slug(municipio):
@@ -119,8 +145,8 @@ def dados(faces, municipio):
             ranking.append([idx_rua[nome], g["moradores_afetados"], g["trechos_ruins"],
                             g["trechos_na_rua"]])
         focos[chave] = {
-            "titulo": titulo(chave, _pct(r, n), municipio.nome) if n else
-                      "Sem dados de %s em %s" % (v.nome.lower(), municipio.nome),
+            "titulo": titulo(chave, _pct(r, n), de(municipio)) if n else
+                      "Sem dados de %s %s" % (v.nome.lower(), em(municipio)),
             "frase": "%s%% %s (%s%% dos moradores) %s." % (
                 _fmt(_pct(r, n)), "dos trechos com calçada" if v.so_com_calcada else "dos trechos",
                 _fmt(_pct(mr, m)), FRASES_FOCO[chave]),
@@ -132,7 +158,8 @@ def dados(faces, municipio):
     H = max(xy(p)[1] for p in pts)
     padrao = focos["calcada"]["ranking"][0][0] if focos["calcada"]["ranking"] else None
     return {
-        "mun": municipio.rotulo, "nome": municipio.nome, "codigo": municipio.codigo,
+        "mun": municipio.rotulo, "deMun": de(municipio, True), "nome": municipio.nome,
+        "codigo": municipio.codigo,
         "trechos": len(faces), "moradores": sum(f.moradores for f in faces),
         "fonte": FONTE, "nota": NOTA_METODOLOGICA, "ressalvas": RESSALVAS,
         "vars": [{"k": v.chave, "c": v.codigo, "nome": v.nome, "rot": v.rotulos,
@@ -164,10 +191,12 @@ def escrever_pagina(faces, municipio, pasta):
     """Write index.html and dados.json for one municipality into `pasta`."""
     d, _ = dados(faces, municipio)
     os.makedirs(pasta, exist_ok=True)
-    with open(os.path.join(pasta, "dados.json"), "w", encoding="utf-8") as fh:
-        json.dump(d, fh, ensure_ascii=False, separators=(",", ":"))
+    corpo = json.dumps(d, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    with open(os.path.join(pasta, "dados.json"), "wb") as fh:
+        fh.write(corpo)
     trocas = {
-        "NOME": municipio.nome, "ROTULO": municipio.rotulo,
+        "NOME": municipio.nome, "EM_NOME": em(municipio), "DE_NOME": de(municipio),
+        "EM_ROTULO": em(municipio, True), "BYTES": str(len(corpo)),
         "TITULO": d["focos"]["calcada"]["titulo"],
         "SUB": "O IBGE observou %s trechos de rua no município, onde moravam %s pessoas. "
                "Procure a sua rua ou toque numa linha do mapa."
@@ -181,7 +210,32 @@ def escrever_pagina(faces, municipio, pasta):
         fh.write(pagina)
     return {"municipio": municipio.rotulo, "slug": slug(municipio), "trechos": d["trechos"],
             "moradores": d["moradores"], "titulo": d["focos"]["calcada"]["titulo"],
-            "titulo_arvores": d["focos"]["arvores"]["titulo"]}
+            "titulo_arvores": d["focos"]["arvores"]["titulo"],
+            "focos": {k: {"pt": f["pt"], "pm": f["pm"]} for k, f in d["focos"].items()}}
+
+
+def comparacao(feitos):
+    """The index's comparison: share of residents on faces without each item.
+
+    One small bar chart per item, in the page's order, the municipalities in
+    the list's order and on the same 0 to 100% scale; then the same numbers
+    as a table.
+    """
+    graficos, linhas = [], []
+    for chave in COMPARACAO:
+        barras = "".join(
+            '<li><span>%s</span><i><b style="width:%.1f%%"></b></i><span>%s%%</span></li>'
+            % (html.escape(x["municipio"]), x["focos"][chave]["pm"], _fmt(x["focos"][chave]["pm"]))
+            for x in feitos)
+        graficos.append('<div><h3>%s</h3><ul>%s</ul></div>' % (html.escape(COMPARACAO[chave]), barras))
+        linhas.append('<tr><th scope="row">%s</th>%s</tr>' % (
+            html.escape(COMPARACAO[chave]),
+            "".join("<td>%s%%</td>" % _fmt(x["focos"][chave]["pm"]) for x in feitos)))
+    cab = "".join('<th scope="col">%s</th>' % html.escape(x["municipio"]) for x in feitos)
+    return ('<div class="cmp">%s</div><details><summary>Ver como tabela</summary>'
+            '<div class="tabela"><table><thead><tr><th scope="col">Moradores em trechos</th>%s</tr>'
+            "</thead><tbody>%s</tbody></table></div></details>"
+            % ("".join(graficos), cab, "".join(linhas)))
 
 
 def construir_site(entorno, consultas, destino):
@@ -195,7 +249,9 @@ def construir_site(entorno, consultas, destino):
         '<li><a href="%s/"><b>%s</b><span>%s</span><small>%s trechos, %s moradores</small></a></li>'
         % (html.escape(x["slug"]), html.escape(x["municipio"]), html.escape(x["titulo"]),
            _num(x["trechos"]), _num(x["moradores"])) for x in feitos)
-    indice = _modelo("indice.html").replace("{{ITENS}}", itens)
+    ressalvas = "".join("<li>%s</li>" % html.escape(r) for r in RESSALVAS)
+    indice = (_modelo("indice.html").replace("{{ITENS}}", itens)
+              .replace("{{COMPARACAO}}", comparacao(feitos)).replace("{{RESSALVAS}}", ressalvas))
     for k, v in {"REPOSITORIO": REPOSITORIO, "GERADO": _hoje()}.items():
         indice = indice.replace("{{%s}}" % k, html.escape(v))
     with open(os.path.join(destino, "index.html"), "w", encoding="utf-8") as fh:
