@@ -311,3 +311,33 @@ def test_site_estatico(tmp_path):
     assert "{{" not in pagina and "{{" not in indice
     assert "<title>Minha rua em Penha</title>" in pagina and "fetch('dados.json')" in pagina
     assert 'href="penha-sc/"' in indice
+
+
+def test_projecao_da_pagina_cai_no_trecho():
+    """The page turns a GPS fix into map metres with D.proj; a fix at a face's
+    midpoint must land on that face's drawn line."""
+    import math
+    from censo_entorno.pagina import dados
+    faces, _ = faces_penha()
+    d, _ = dados(faces, PENHA)
+    lon0, lat1, kx, ky = d["proj"]
+    for f in d["f"]:
+        x, y = (float(f[5]) - lon0) * kx, (lat1 - float(f[4])) * ky
+        pts = []
+        for seg in f[6].split("M")[1:]:
+            ini, _, resto = seg.partition("l")
+            px, py = map(int, ini.split())
+            linha = [(px, py)]
+            nums = list(map(int, resto.split()))
+            for dx, dy in zip(nums[::2], nums[1::2]):
+                px, py = px + dx, py + dy
+                linha.append((px, py))
+            pts.append(linha)
+
+        def dist(a, b):
+            vx, vy = b[0] - a[0], b[1] - a[1]
+            L = vx * vx + vy * vy
+            t = max(0, min(1, ((x - a[0]) * vx + (y - a[1]) * vy) / L)) if L else 0
+            return math.hypot(a[0] + t * vx - x, a[1] + t * vy - y)
+        menor = min(dist(a, b) for l in pts for a, b in zip(l, l[1:] or l))
+        assert menor < 1.5, (f[4], f[5], menor)

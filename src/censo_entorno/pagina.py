@@ -143,6 +143,8 @@ def dados(faces, municipio):
         "ruas": [[bonito(n), 1 if any(f.generico for f in ruas[n]) else 0] for n in nomes],
         "locs": [bonito(x) for x in locs],
         "focos": focos, "padrao": padrao, "W": W, "H": H, "f": linhas,
+        # lon/lat -> map metres, for the "onde estou" button: x = (lon - p0) * p2, y = (p1 - lat) * p3
+        "proj": [lon0, lat1, kx, ky],
     }, {i: texto_rua(n, ruas[n], municipio) for n, i in idx_rua.items()}
 
 

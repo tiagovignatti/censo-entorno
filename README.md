@@ -13,7 +13,9 @@ com um assistente de IA.
 Projeto independente, não é mantido pelo IBGE.
 
 **Veja funcionando:** https://tiagovignatti.github.io/censo-entorno/ — procure a
-sua rua, veja o mapa colorido por item e mande o resultado no WhatsApp.
+sua rua ou use a localização do celular, veja o mapa colorido por item e mande
+o resultado no WhatsApp. A localização fica no aparelho: a página não tem
+servidor e não envia nada.
 
 ## Ferramentas do servidor MCP
 

@@ -40,6 +40,11 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 #sel[data-f=arvores] .s.b{stroke:var(--tree)}
 #sel .t{stroke:var(--brown);stroke-width:9;stroke-opacity:.55}
 #marca{fill:none;stroke:var(--brown);stroke-width:2.5;vector-effect:non-scaling-stroke}
+#eu-prec{fill:var(--sea);fill-opacity:.5;stroke:var(--ink);stroke-opacity:.5;stroke-width:1;vector-effect:non-scaling-stroke}
+#eu-ponto{fill:var(--ink);stroke:var(--bg);stroke-width:3;vector-effect:non-scaling-stroke}
+.k.eu{width:12px;height:12px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--ink);margin:0 11px 0 5px}
+.gps{margin-top:12px}
+#gps:disabled{opacity:.6;cursor:progress}
 .ctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px}
 .ctl button{width:44px;padding:0;justify-content:center;font-size:22px}
 #tudo{position:absolute;right:10px;bottom:44px}
@@ -113,7 +118,7 @@ footer{padding:18px max(5vw,16px) 28px;color:var(--muted);font-size:14px}
  <div id="mapa">
   <svg id="svg" role="img" aria-label="Mapa dos trechos de rua de {{NOME}}, coloridos pelo item escolhido"></svg>
   <div id="etq"></div>
-  <div class="ctl"><button id="mais" type="button" aria-label="Aproximar">+</button><button id="menos" type="button" aria-label="Afastar">−</button></div>
+  <div class="ctl"><button id="mais" type="button" aria-label="Aproximar">+</button><button id="menos" type="button" aria-label="Afastar">−</button><button id="eu-btn" type="button" aria-label="Mostrar onde estou"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="currentColor"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4" stroke="currentColor" stroke-width="2"/></svg></button></div>
   <button id="tudo" type="button">Cidade toda</button>
   <div id="legenda" aria-label="Legenda das cores do mapa"></div>
   <div id="escala"></div>
@@ -126,6 +131,8 @@ footer{padding:18px max(5vw,16px) 28px;color:var(--muted);font-size:14px}
  <section id="sec-busca">
   <form id="busca"><label for="q">Procure a sua rua</label>
   <input id="q" type="search" placeholder="Ex.: Rua Goiás" autocomplete="off" enterkeyhint="search"></form>
+  <div class="gps"><button id="gps" type="button">Usar minha localização</button>
+  <p id="gps-msg" class="meta" aria-live="polite">A localização fica só no seu aparelho: a página não envia para lugar nenhum.</p></div>
   <div id="achadas"></div>
  </section>
  <section id="rua"></section>
@@ -227,6 +234,7 @@ function setVB() {
  svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
  const s = vb.w / (svg.clientWidth || 1);
  const m = $('marca'); if (m) m.setAttribute('r', 16 * s);
+ const eu = $('eu-ponto'); if (eu) eu.setAttribute('r', 7 * s);
  let km = [50, 100, 200, 500, 1000, 2000, 5000].find(d => d / s >= 60) || 5000;
  $('escala').innerHTML = `${km >= 1000 ? km / 1000 + ' km' : km + ' m'}<i style="width:${Math.round(km / s)}px"></i>`;
 }
@@ -239,7 +247,8 @@ function zoom(f, cx, cy) {
 
 function desenhar() {
  const base = D.f.map(f => `<path d="${esc(f[6])}"/>`).join('');
- svg.innerHTML = `<g id="base">${base}</g><g id="sel"></g><circle id="marca" cx="0" cy="0" r="0" visibility="hidden"/>`;
+ svg.innerHTML = `<g id="base">${base}</g><g id="sel"></g><circle id="marca" cx="0" cy="0" r="0" visibility="hidden"/><g id="eu" visibility="hidden"><circle id="eu-prec" r="0"/><circle id="eu-ponto" r="0"/></g>`;
+ if (st.eu) mostrarEu();
  paths = [...$('base').children];
 }
 function pintar() {
@@ -250,7 +259,7 @@ function pintar() {
  $('chips').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
  $('frase').textContent = fo.frase;
  $('titulo').textContent = fo.titulo;
- $('legenda').innerHTML = `<div><i class="k r"></i>${esc(fk[2])}</div><div><i class="k ${k === 'arvores' ? 'g' : 'b'}"></i>${esc(fk[3])}</div><div><i class="k n"></i>não se aplica ou sem dado</div><div><i class="k s"></i>rua escolhida</div>`;
+ $('legenda').innerHTML = `<div><i class="k r"></i>${esc(fk[2])}</div><div><i class="k ${k === 'arvores' ? 'g' : 'b'}"></i>${esc(fk[3])}</div><div><i class="k n"></i>não se aplica ou sem dado</div><div><i class="k s"></i>rua escolhida</div>${st.eu ? '<div><i class="k eu"></i>você está aqui</div>' : ''}`;
  $('rk-t').textContent = `Ruas com mais moradores em trechos ${fk[2]}`;
  const max = Math.max(1, ...fo.ranking.map(r => r[1]));
  $('rk').innerHTML = fo.ranking.map(([si, m, r, t]) => `<li><button type="button" data-s="${si}"><span class="nm"><span>${esc(D.ruas[si][0])}</span><small>${num(m)} moradores, ${r} de ${t} trechos</small></span><span class="bar"><b style="width:${(100 * m / max).toFixed(1)}%"></b></span></button></li>`).join('');
@@ -301,16 +310,75 @@ function copiar(texto, ok, alvo) {
  try { navigator.clipboard.writeText(texto).then(() => $(ok).textContent = 'Copiado.', falhou); } catch (e) { falhou(); }
 }
 
-function tocar(cx, cy) {
- const r = svg.getBoundingClientRect(), s = vb.w / r.width;
- const px = vb.x + (cx - r.left) * s, py = vb.y + (cy - r.top) * s;
- let best = -1, bd = (22 * s) ** 2;
+/*GEO*/
+function decodificar(caminho) {
+ return caminho.split('M').filter(Boolean).map(seg => {
+  const [m, l] = seg.split('l'); let [x, y] = m.split(' ').map(Number); const pts = [[x, y]];
+  const d = (l || '').trim().split(/\s+/).map(Number);
+  for (let j = 0; j + 1 < d.length; j += 2) { x += d[j]; y += d[j + 1]; pts.push([x, y]); }
+  return pts; });
+}
+// lon/lat to map metres, the same projection the generator used
+function projetar(lat, lon) { const [lon0, lat1, kx, ky] = D.proj; return [(lon - lon0) * kx, (lat1 - lat) * ky]; }
+// nearest face to a map point: [face index or -1, distance in metres]
+function maisPerto(px, py, lim2) {
+ let best = -1, bd = lim2;
  geo.forEach((ls, i) => ls.forEach(l => { for (let j = 0; j < l.length; j++) {
   const a = l[j], b = l[j + 1] || a, dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy;
   const t = L ? Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / L)) : 0;
   const d = (a[0] + t * dx - px) ** 2 + (a[1] + t * dy - py) ** 2;
   if (d < bd) { bd = d; best = i; } } }));
- if (best >= 0) mostrarRua(D.f[best][0], false, best);
+ return [best, Math.sqrt(bd)];
+}
+/*FIMGEO*/
+
+function tocar(cx, cy) {
+ const r = svg.getBoundingClientRect(), s = vb.w / r.width;
+ const px = vb.x + (cx - r.left) * s, py = vb.y + (cy - r.top) * s;
+ const [i] = maisPerto(px, py, (22 * s) ** 2);
+ if (i >= 0) mostrarRua(D.f[i][0], false, i);
+}
+
+const distancia = m => m >= 1000 ? (m / 1000).toFixed(1).replace('.', ',') + ' km' : Math.round(m) + ' m';
+function mostrarEu() {
+ const [x, y, acc] = st.eu;
+ $('eu-ponto').setAttribute('cx', x); $('eu-ponto').setAttribute('cy', y);
+ $('eu-prec').setAttribute('cx', x); $('eu-prec').setAttribute('cy', y); $('eu-prec').setAttribute('r', acc);
+ $('eu').setAttribute('visibility', 'visible');
+ setVB();
+}
+// The position stays in this page: it is never saved nor sent anywhere.
+function localizar(auto) {
+ const b = $('gps'), msg = $('gps-msg');
+ if (!navigator.geolocation) { msg.textContent = 'Este navegador não informa a localização.'; return; }
+ b.disabled = true; b.textContent = 'Procurando você…';
+ navigator.geolocation.getCurrentPosition(pos => {
+  b.disabled = false; b.textContent = 'Atualizar minha localização';
+  const {latitude, longitude, accuracy} = pos.coords;
+  const [px, py] = projetar(latitude, longitude);
+  st.eu = [px, py, accuracy || 0];
+  mostrarEu(); pintar();
+  const [i, d] = maisPerto(px, py, Infinity);
+  if (i < 0) return;
+  const rua = D.ruas[D.f[i][0]][0];
+  if (d > 5000) {
+   msg.textContent = `Você está a ${distancia(d)} do trecho pesquisado mais perto. Esta página só tem as ruas de ${D.mun}.`;
+   return;
+  }
+  mostrarRua(D.f[i][0], false, i);
+  const b2 = caixa([i]);
+  enquadrar([Math.min(b2[0], px), Math.min(b2[1], py), Math.max(b2[2], px), Math.max(b2[3], py)], 1.2);
+  msg.textContent = d <= Math.max(40, accuracy || 0)
+   ? `Você está aqui: ${rua}.`
+   : `Trecho pesquisado mais perto: ${rua}, a ${distancia(d)}.`;
+  if (!auto) $('mapa').scrollIntoView({block: 'start'});
+ }, err => {
+  b.disabled = false; b.textContent = 'Usar minha localização';
+  if (auto) return;
+  msg.textContent = err.code === 1 ? 'Sem permissão para ver a localização. Libere nas configurações do navegador e tente de novo.'
+   : err.code === 3 ? 'O GPS demorou para responder. Tente de novo, de preferência ao ar livre.'
+   : 'Não deu para achar a sua localização agora. Tente de novo.';
+ }, {enableHighAccuracy: true, timeout: 20000, maximumAge: auto ? 60000 : 0});
 }
 
 function salvar() {
@@ -323,11 +391,7 @@ function preparar() {
  D.ruas.forEach(() => porRua.push([]));
  D.f.forEach((f, i) => porRua[f[0]].push(i));
  nomeNorm = D.ruas.map(r => norm(r[0]));
- geo = D.f.map(f => f[6].split('M').filter(Boolean).map(seg => {
-  const [m, l] = seg.split('l'); let [x, y] = m.split(' ').map(Number); const pts = [[x, y]];
-  const d = (l || '').trim().split(/\s+/).map(Number);
-  for (let j = 0; j + 1 < d.length; j += 2) { x += d[j]; y += d[j + 1]; pts.push([x, y]); }
-  return pts; }));
+ geo = D.f.map(f => decodificar(f[6]));
  $('chips').innerHTML = FOCOS.map(f => `<button type="button" data-k="${f[0]}" aria-pressed="false">${esc(f[1])}</button>`).join('');
  $('itens').innerHTML = FOCOS.map(f => { const fo = D.focos[f[0]]; return `<li><button type="button" data-k="${f[0]}"><span class="nm"><span>${esc(f[1])} <small>${esc(f[2])}</small></span><span>${pct(fo.pm)}%</span></span><span class="bar"><b style="width:${fo.pm}%"></b></span></button></li>`; }).join('');
  $('ress').innerHTML = D.ressalvas.map(x => `<li>${esc(x)}</li>`).join('');
@@ -348,6 +412,9 @@ function iniciar(dados) {
  if (r >= 0) mostrarRua(r, false, Number.isInteger(dados.face) ? dados.face : null);
  $('carga').remove();
  new ResizeObserver(ajustar).observe(svg);
+ // once the person has allowed it, the page finds them by itself
+ if (!navigator.geolocation) $('sec-busca').querySelector('.gps').hidden = true;
+ else navigator.permissions?.query({name: 'geolocation'}).then(p => { if (p.state === 'granted') localizar(true); }).catch(() => {});
 }
 
 function achar() {
@@ -373,6 +440,8 @@ $('rua').addEventListener('click', e => {
 $('mais').addEventListener('click', () => { const r = svg.getBoundingClientRect(); zoom(1.6, r.left + r.width / 2, r.top + r.height / 2); });
 $('menos').addEventListener('click', () => { const r = svg.getBoundingClientRect(); zoom(1 / 1.6, r.left + r.width / 2, r.top + r.height / 2); });
 $('tudo').addEventListener('click', () => enquadrar([0, 0, D.W, D.H], .04));
+$('gps').addEventListener('click', () => localizar(false));
+$('eu-btn').addEventListener('click', () => localizar(false));
 svg.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * .0015), e.clientX, e.clientY); }, {passive: false});
 const P = new Map(); let andou = 0;
 svg.addEventListener('pointerdown', e => { svg.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]); if (P.size === 1) andou = 0; });
